@@ -17,7 +17,8 @@ grab() {  # grab <out.png> <project dir> <resolution> <frame> <godot args...>
   rm -f "$TMP"/f*.png "$TMP"/f.wav
 }
 
-grab store/feature_graphic_1024x500.png scripts_tools/feature_project 1024x500 6
+# Neon Lattice store icon + feature graphic (replaces the icon_512 written by make_icons.py)
+"$GODOT" --path . res://scripts_tools/store_art/render_store_art.tscn -- "$PWD/store" >/dev/null 2>&1
 mkdir -p store/screenshots
 grab store/screenshots/01_menu.png . 540x960 8 scenes/main_menu.tscn
 grab store/screenshots/02_classic.png . 540x960 30 scenes/game_3d.tscn -- --demo
