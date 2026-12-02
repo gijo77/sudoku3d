@@ -19,7 +19,7 @@ func _ready() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = BG_COLOR
-	if Settings.quality_high and not ThemeManager.is_light():
+	if Settings.quality_high and not ThemeManager.is_light() and not ThemeManager.is_pop():
 		env.glow_enabled = true
 		env.glow_intensity = 0.7
 		env.glow_bloom = 0.05

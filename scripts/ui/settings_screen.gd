@@ -6,7 +6,6 @@ const Glyph := preload("res://scripts/ui/glyph_icon.gd")
 const RewardsData := preload("res://scripts/game/rewards_data.gd")
 
 const PRIVACY_URL := "https://gijo77.github.io/sudoku3d/"
-const THEME_SWATCH := {"light": Color("E9EEFA"), "dark": Color("3EE6FF"), "ocean": Color("21C7D9"), "forest": Color("4BE3A0"), "sunset": Color("FF8A4C")}
 
 func _ready() -> void:
 	var v := UI.make_screen(self, "Settings", "System")
@@ -64,10 +63,10 @@ func _theme_row() -> Control:
 		tile.custom_minimum_size = Vector2(0, 150)
 		var sb: StyleBoxFlat
 		if open:
-			sb = ThemeManager.fill(THEME_SWATCH[key], 33, 0, cur)
+			sb = ThemeManager.fill(ThemeManager.PALETTES[key]["swatch"], 33, 0, cur)
 			if cur:
 				sb.set_border_width_all(5)
-				sb.border_color = Color.WHITE
+				sb.border_color = p["text"]
 		else:
 			sb = ThemeManager.glass(33, 0, Color(p["line"], 0.35))
 		tile.add_theme_stylebox_override("panel", sb)

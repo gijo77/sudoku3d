@@ -8,8 +8,6 @@ const Ring := preload("res://scripts/ui/ring.gd")
 const RewardsData := preload("res://scripts/game/rewards_data.gd")
 
 const MEDAL_GLYPHS := {"winner": "trophy", "flawless": "shield", "streak": "flame", "cube": "cube", "speed": "bolt", "expert": "star"}
-## Neon swatch shown for each theme (face colour of its tile).
-const THEME_SWATCH := {"light": Color("E9EEFA"), "dark": Color("3EE6FF"), "ocean": Color("21C7D9"), "forest": Color("4BE3A0"), "sunset": Color("FF8A4C")}
 
 func _ready() -> void:
 	var v := UI.make_screen(self, "Rewards", "Progress")
@@ -180,16 +178,16 @@ func _unlocks_section() -> Control:
 		tile.custom_minimum_size = Vector2(0, 160)
 		var sb: StyleBoxFlat
 		if open:
-			sb = ThemeManager.fill(THEME_SWATCH[key], 33, 0, cur)
+			sb = ThemeManager.fill(ThemeManager.PALETTES[key]["swatch"], 33, 0, cur)
 			if cur:
 				sb.set_border_width_all(5)
-				sb.border_color = Color.WHITE
+				sb.border_color = p["text"]
 		else:
 			sb = ThemeManager.glass(33, 0, Color(p["line"], 0.35))
 		tile.add_theme_stylebox_override("panel", sb)
 		var inner: Control
 		if open:
-			inner = UI.title_label("5", 60, HORIZONTAL_ALIGNMENT_CENTER, ThemeManager.PALETTES[key]["ink"] if key != "light" else Color("2457D6"))
+			inner = UI.title_label("5", 60, HORIZONTAL_ALIGNMENT_CENTER, ThemeManager.PALETTES[key]["swatch_ink"])
 		else:
 			inner = Glyph.make("lock", 52, p["dim"])
 			inner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

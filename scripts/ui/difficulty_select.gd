@@ -23,7 +23,7 @@ func _ready() -> void:
 	v.add_child(_list)
 	var tip_card := UI.card(40, Color(ThemeManager.palette["accent2"], 0.3))
 	var sb: StyleBoxFlat = tip_card.get_theme_stylebox("panel")
-	sb.bg_color = Color(ThemeManager.palette["accent2"], 0.08)
+	sb.bg_color = ThemeManager.tint(ThemeManager.palette["accent2"], 0.08)
 	var row := UI.hbox(32)
 	var ic: Control = UI.Glyph.make("hint", 56, ThemeManager.palette["accent2"])
 	ic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN

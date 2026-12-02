@@ -74,6 +74,15 @@ Futuristic restyle of every screen, following the "Sudoku 3D Neon UI" design can
 - 3D board: emissive selected tile and player digits, glowing box dividers and rim, bloom when High quality is on.
 - Screenshot flags for the game scene: `--demo` plus `--pause`, `--lose`, `--win` or `--cube`.
 
+## Butter Pop UI (v1.4.0)
+- New default look **Butter Pop** (theme key `pop`): butter-yellow ground, white panels with thick ink
+  outlines and hard offset shadows, lime for the main action and active tab, ink-black selected tile.
+  **Midnight Pop** (`pop_dark`) is its dark twin. Both are free; the Neon themes stay selectable.
+- Driven by the palette's `"style": "pop"`: `ThemeManager.glass()` / `fill()` return flat outlined boxes,
+  `ThemeManager.tint()` gives opaque tints (so the hard shadow never shows through), and
+  `action_color()` / `action_ink()` colour primary buttons. The lattice grid, glows and 3D bloom are off.
+- Settings moves existing players to Butter Pop once (`look` = 2); they can switch back in Settings.
+
 ## Google Play Games (v1.3.0)
 Optional online layer; the game stays fully playable offline and on desktop every call is a no-op.
 - Plugin: `addons/GodotPlayGameServices` (godot-sdk-integrations v3.4.0, MIT), enabled in `project.godot`.

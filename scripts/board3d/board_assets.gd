@@ -26,6 +26,8 @@ func _init() -> void:
 	# Neon look: lit states and player digits emit their colour (bloom picks it
 	# up when glow is on). Light theme keeps emission low so it stays crisp.
 	var e := 0.25 if ThemeManager.is_light() else 1.0
+	if ThemeManager.is_pop():
+		e = 0.12   # Butter Pop: flat, matte colours, no neon
 	tile_mats = [
 		_mat(pal["tile"], 0.45, 0.0, 0.2),
 		_mat(pal["peer"], 0.45, 0.25 * e),
@@ -67,4 +69,6 @@ func _mat(color: Color, roughness: float, emission: float = 0.0, metallic: float
 ## Thin glowing bar material (box dividers and the board rim).
 func line_mat() -> StandardMaterial3D:
 	var a: Color = ThemeManager.palette["accent"]
+	if ThemeManager.is_pop():
+		return _mat(ThemeManager.palette["line"], 0.6, 0.15)   # ink outlines
 	return _mat(a, 0.3, 0.3 if ThemeManager.is_light() else 1.6)

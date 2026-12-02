@@ -97,9 +97,12 @@ func _draw_medal(off: Vector2, s: float) -> void:
 	var c := off + Vector2(s, s) * 0.5
 	var r := s * 0.48
 	if tier <= 0:
-		_disc(c, r, Color("3A3F63"), Color("262A47"))
-		_disc(c, r * 0.76, Color("1B1F3B"), Color("1B1F3B"))
-		var ink := Color("5E6491")
+		var pop := ThemeManager.is_pop()
+		var pal: Dictionary = ThemeManager.palette
+		_disc(c, r, pal["line"] if pop else Color("3A3F63"), pal["line"] if pop else Color("262A47"))
+		var face: Color = pal["bg"] if pop else Color("1B1F3B")
+		_disc(c, r * (0.84 if pop else 0.76), face, face)
+		var ink := Color(pal["dim"], 0.75) if pop else Color("5E6491")
 		_draw_glyph(off, s, 0.56, ink, maxf(2.0, s / 22.0), s * 0.22)
 		return
 	var m: Dictionary = METALS[clampi(tier, 1, 3)]

@@ -22,6 +22,9 @@ func _pill(rect: Rect2, col: Color, r: float) -> void:
 	draw_style_box(sb, rect)
 
 func _draw() -> void:
+	if ThemeManager.is_pop():
+		_draw_pop()
+		return
 	var h := size.y
 	var r := h / 2.0
 	_pill(Rect2(Vector2.ZERO, size), Color(ThemeManager.palette["line"], 0.16), r)
@@ -31,3 +34,25 @@ func _draw() -> void:
 		_pill(Rect2(0, 0, maxf(size.x * f, h), h), color, r)
 	if back_frac > 0.0:
 		_pill(Rect2(0, 0, maxf(size.x * clampf(back_frac, 0.0, 1.0), h), h), back_color, r)
+
+## Butter Pop: square-ended track with an ink outline and a flat fill.
+func _draw_pop() -> void:
+	var p: Dictionary = ThemeManager.palette
+	var bw := clampf(size.y * 0.25, 3.0, 6.0)
+	var r := minf(size.y / 2.0, 12.0)
+	var track := StyleBoxFlat.new()
+	track.bg_color = p["panel"]
+	track.set_corner_radius_all(int(r))
+	track.set_border_width_all(int(bw))
+	track.border_color = p["line"]
+	var inner := Rect2(Vector2(bw, bw), size - Vector2(bw, bw) * 2.0)
+	draw_style_box(track, Rect2(Vector2.ZERO, size))
+	var fills := [[clampf(frac, 0.0, 1.0), color]]
+	if back_frac > 0.0:
+		fills.append([clampf(back_frac, 0.0, 1.0), back_color])
+	for f in fills:
+		if f[0] > 0.0:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = f[1]
+			sb.set_corner_radius_all(int(maxf(0.0, r - bw)))
+			draw_style_box(sb, Rect2(inner.position, Vector2(inner.size.x * f[0], inner.size.y)))

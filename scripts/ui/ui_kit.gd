@@ -135,10 +135,10 @@ static func primary(text: String, cb: Callable, height: int = 154, glyph: String
 	b.add_theme_font_size_override("font_size", 46)
 	if glyph != "":
 		var row := _center_row(b)
-		var ic: Control = Glyph.make(glyph, 48, ThemeManager.palette["ink"])
+		var ic: Control = Glyph.make(glyph, 48, ThemeManager.action_ink())
 		ic.filled = glyph == "play"
 		row.add_child(ic)
-		row.add_child(title_label(text, 46, HORIZONTAL_ALIGNMENT_LEFT, ThemeManager.palette["ink"]))
+		row.add_child(title_label(text, 46, HORIZONTAL_ALIGNMENT_LEFT, ThemeManager.action_ink()))
 	return b
 
 static func _center_row(parent: Control) -> HBoxContainer:
@@ -215,6 +215,13 @@ static func icon_tile(glyph: String, col: Color, size: int = 110) -> Control:
 	sb.border_color = Color(col, 0.42)
 	sb.set_corner_radius_all(int(size * 0.3))
 	sb.anti_aliasing = true
+	if ThemeManager.is_pop():
+		sb.bg_color = ThemeManager.palette["panel"].lerp(col, 0.18)
+		if col.is_equal_approx(ThemeManager.palette["accent"]):
+			sb.bg_color = ThemeManager.action_color()
+			col = ThemeManager.action_ink()
+		sb.set_border_width_all(6)
+		sb.border_color = ThemeManager.palette["line"]
 	p.add_theme_stylebox_override("panel", sb)
 	p.custom_minimum_size = Vector2(size, size)
 	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -245,6 +252,11 @@ static func chip(text: String, fg: Color, bg: Color = Color(0, 0, 0, 0), border:
 	if border.a > 0.0:
 		sb.set_border_width_all(2)
 		sb.border_color = border
+	if ThemeManager.is_pop():
+		sb.set_border_width_all(5)
+		sb.border_color = ThemeManager.palette["line"]
+		if bg.a < 0.5:
+			sb.bg_color = ThemeManager.palette["panel"]
 	p.add_theme_stylebox_override("panel", sb)
 	p.add_child(mono(text, 24, fg))
 	p.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -255,6 +267,8 @@ static func chip(text: String, fg: Color, bg: Color = Color(0, 0, 0, 0), border:
 ## Thin progress bar (see bar.gd); set `.frac` later to animate it.
 static func bar(frac: float, col: Color, height: int = 12, back_frac: float = -1.0, back_col: Color = Color(0, 0, 0, 0)) -> Control:
 	var c = load("res://scripts/ui/bar.gd").new()
+	if ThemeManager.is_pop():
+		height = maxi(int(height * 2.4), 30)   # outlined bars need room for the border
 	c.custom_minimum_size = Vector2(0, height)
 	c.color = col
 	c.frac = frac
@@ -262,19 +276,23 @@ static func bar(frac: float, col: Color, height: int = 12, back_frac: float = -1
 	c.back_color = back_col
 	return c
 
-static func _pill(c: CanvasItem, rect: Rect2, col: Color, r: float) -> void:
+static func _pill(c: CanvasItem, rect: Rect2, col: Color, r: float, border: int = 0) -> void:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = col
 	sb.set_corner_radius_all(int(r))
 	sb.anti_aliasing = true
+	if border > 0:
+		sb.set_border_width_all(border)
+		sb.border_color = ThemeManager.palette["line"]
 	sb.draw(c.get_canvas_item(), rect)
 
 ## Value + caption tile (pause / end screens, stats).
 static func stat_tile(value: String, caption: String, col: Color = Color(0, 0, 0, 0)) -> Control:
 	var p := PanelContainer.new()
 	var sb := ThemeManager.glass(40, 26)
-	sb.bg_color = Color(ThemeManager.palette["accent"], 0.06)
-	sb.border_color = Color(ThemeManager.palette["line"], 0.16)
+	if not ThemeManager.is_pop():
+		sb.bg_color = Color(ThemeManager.palette["accent"], 0.06)
+		sb.border_color = Color(ThemeManager.palette["line"], 0.16)
 	p.add_theme_stylebox_override("panel", sb)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var v := VBoxContainer.new()
@@ -317,12 +335,19 @@ static func switch_row(text: String, glyph: String, on: bool, cb: Callable, heig
 		var pal: Dictionary = ThemeManager.palette
 		var o := b.button_pressed
 		var track: Color = pal["accent"] if o else Color(pal["line"], 0.22)
-		if o:
+		var pop := ThemeManager.is_pop()
+		if pop:
+			track = ThemeManager.action_color() if o else pal["panel"]
+		elif o:
 			_pill(sw, Rect2(-6, -6, sw.size.x + 12, sw.size.y + 12), Color(pal["accent"], 0.2), 42)
-		_pill(sw, Rect2(Vector2.ZERO, sw.size), track, 36)
+		_pill(sw, Rect2(Vector2.ZERO, sw.size), track, 36, 6 if pop else 0)
 		var r := 27.0
 		var cx := sw.size.x - 36.0 if o else 36.0
-		sw.draw_circle(Vector2(cx, sw.size.y / 2.0), r, pal["ink"] if o else pal["dim"]))
+		var knob: Color = pal["ink"] if o else pal["dim"]
+		if pop:
+			knob = pal["line"]
+			r = 21.0
+		sw.draw_circle(Vector2(cx, sw.size.y / 2.0), r, knob))
 	row.add_child(sw)
 	b.toggled.connect(func(v: bool) -> void:
 		Audio.play("click")
@@ -353,7 +378,11 @@ static func segmented(options: Array, index: int, cb: Callable, height: int = 12
 			var b: Button = btns[i]
 			if i == sel:
 				ThemeManager.style_primary(b)
-				b.add_theme_stylebox_override("normal", ThemeManager.fill(ThemeManager.palette["accent"], 34, 16))
+				var sel_sb := ThemeManager.fill(ThemeManager.action_color() if ThemeManager.is_pop() else ThemeManager.palette["accent"], 34, 16, not ThemeManager.is_pop())
+				if ThemeManager.is_pop():
+					sel_sb.set_border_width_all(6)
+				b.add_theme_stylebox_override("normal", sel_sb)
+				b.add_theme_stylebox_override("hover", sel_sb)
 			else:
 				var e := StyleBoxEmpty.new()
 				for st in ["normal", "hover", "pressed", "hover_pressed"]:
@@ -390,6 +419,11 @@ static func nav_dock(current: String) -> Control:
 			var sb := StyleBoxFlat.new()
 			sb.bg_color = Color(pal["accent"], 0.13)
 			sb.set_corner_radius_all(44)
+			if ThemeManager.is_pop():
+				sb.bg_color = ThemeManager.action_color()
+				sb.set_border_width_all(6)
+				sb.border_color = pal["line"]
+				sb.set_corner_radius_all(36)
 			face = sb
 		for st in ["normal", "hover", "pressed", "hover_pressed"]:
 			b.add_theme_stylebox_override(st, face)
@@ -399,6 +433,8 @@ static func nav_dock(current: String) -> Control:
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
 		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var c: Color = pal["accent"] if active else pal["dim"]
+		if ThemeManager.is_pop():
+			c = ThemeManager.action_ink() if active else pal["text"]
 		var ic: Control = Glyph.make(item[1], 60, c)
 		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		col.add_child(ic)

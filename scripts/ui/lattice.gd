@@ -19,6 +19,8 @@ func add_glow(pos: Vector2, radius: float, color: Color) -> void:
 func _draw() -> void:
 	var p: Dictionary = ThemeManager.palette
 	draw_rect(Rect2(Vector2.ZERO, size), p["bg"])
+	if ThemeManager.is_pop():
+		return   # Butter Pop: flat ground, no grid or glows
 	for g in glows:
 		var r: float = g["radius"]
 		var c: Vector2 = size * Vector2(g["pos"])

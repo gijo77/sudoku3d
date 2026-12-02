@@ -173,7 +173,7 @@ func _build_ui() -> void:
 	_notes_btn.toggle_mode = true
 	var a2: Color = p["accent2"]
 	var on_sb := ThemeManager.glass(44, 10, Color(a2, 0.85), Color(a2, 0.18))
-	on_sb.bg_color = Color(a2, 0.18)
+	on_sb.bg_color = ThemeManager.tint(a2, 0.18)
 	_notes_btn.add_theme_stylebox_override("pressed", on_sb)
 	_notes_btn.add_theme_stylebox_override("hover_pressed", on_sb)
 	_action("Hint", "hint", _on_hint, actions)
@@ -362,7 +362,7 @@ func _refresh() -> void:
 		b.disabled = left == 0
 		if d == sel_digit and left > 0:
 			var hot := ThemeManager.glass(44, 10, Color(p["accent"], 0.75))
-			hot.bg_color = Color(p["accent"], 0.14)
+			hot.bg_color = ThemeManager.tint(p["accent"], 0.14)
 			b.add_theme_stylebox_override("normal", hot)
 		else:
 			b.remove_theme_stylebox_override("normal")
@@ -548,7 +548,7 @@ func _build_loss(res: Dictionary) -> void:
 	v.add_child(tiles)
 	var tip := UI.card(40, Color(p["accent2"], 0.3))
 	var tsb: StyleBoxFlat = tip.get_theme_stylebox("panel")
-	tsb.bg_color = Color(p["accent2"], 0.08)
+	tsb.bg_color = ThemeManager.tint(p["accent2"], 0.08)
 	var tr := UI.hbox(32)
 	var ic: Control = Glyph.make("notes", 56, p["accent2"])
 	ic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
