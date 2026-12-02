@@ -49,7 +49,7 @@ func _ready() -> void:
 	if "--cube" in args:                       # screenshot helpers (see _demo)
 		p = {"mode": "cube", "difficulty": 1}
 	if "--dark" in args:
-		Settings.theme_name = "dark"
+		Settings.theme_name = "pop_dark"
 		ThemeManager.apply()
 	var want: String = p.get("mode", "new")
 	var saved := {}
@@ -694,12 +694,14 @@ func _demo() -> void:
 		_refresh()
 		return
 	if "--win" in OS.get_cmdline_user_args():
+		model.elapsed = 402.0   # a believable solve time for the screenshot
 		for i in model.cells:
 			if model.grid[i] == 0:
 				model.place(i, model.solution[i])
 		_refresh()
 		_celebrate(Model.Result.PLACED_OK, 40)
 		return
+	model.elapsed = 251.0
 	for n in 4:
 		_on_hint()
 	selected = -1

@@ -19,10 +19,17 @@ grab() {  # grab <out.png> <project dir> <resolution> <frame> <godot args...>
 
 # Neon Lattice store icon + feature graphic (replaces the icon_512 written by make_icons.py)
 "$GODOT" --path . res://scripts_tools/store_art/render_store_art.tscn -- "$PWD/store" >/dev/null 2>&1
-mkdir -p store/screenshots
-grab store/screenshots/01_menu.png . 540x960 8 scenes/main_menu.tscn
-grab store/screenshots/02_classic.png . 540x960 30 scenes/game_3d.tscn -- --demo
-grab store/screenshots/03_dark.png . 540x960 30 scenes/game_3d.tscn -- --demo --dark
-grab store/screenshots/04_cube.png . 540x960 30 scenes/game_3d.tscn -- --demo --cube
-grab store/screenshots/05_win.png . 540x960 26 scenes/game_3d.tscn -- --demo --win
+# Butter Pop phone screenshots: raw 1080x1920 renders, then captioned frames.
+# The demo runs write to the game's user data, so it is backed up and restored.
+UD="$HOME/Library/Application Support/Godot/app_userdata/Sudoku 3D"
+mkdir -p "$TMP/raw" "$TMP/ud" store/screenshots
+cp "$UD"/*.json "$TMP/ud/" 2>/dev/null || true
+grab "$TMP/raw/menu.png" . 540x960 18 scenes/main_menu.tscn
+grab "$TMP/raw/rewards.png" . 540x960 18 scenes/rewards.tscn
+grab "$TMP/raw/game.png" . 540x960 38 scenes/game_3d.tscn -- --demo
+grab "$TMP/raw/cube.png" . 540x960 38 scenes/game_3d.tscn -- --demo --cube
+grab "$TMP/raw/dark.png" . 540x960 38 scenes/game_3d.tscn -- --demo --dark
+grab "$TMP/raw/win.png" . 540x960 88 scenes/game_3d.tscn -- --demo --win
+cp "$TMP/ud/"*.json "$UD/" 2>/dev/null || true
+"$GODOT" --path . res://scripts_tools/store_art/render_screenshots.tscn -- "$TMP/raw" "$PWD/store/screenshots" </dev/null >/dev/null 2>&1
 echo "Store assets written to store/"
