@@ -18,6 +18,12 @@ var _bg := -1
 var _value := -1
 var _kind := -1
 var _notes := -1
+## Digits in the puzzle (9, or 6 for the 6 x 6 board) and the pencil-note layout.
+var ndig := 9
+var note_scale := 1.0
+var note_shift := Vector3.ZERO
+## Holder for per-tile decorations (killer cage lines, sums); follows the lift.
+var decor: Node3D
 
 func setup(cell: int, assets, pos: Vector3) -> void:
 	idx = cell
@@ -33,6 +39,8 @@ func setup(cell: int, assets, pos: Vector3) -> void:
 	_num.position.y = Layout.TOP_Y + Assets.DIGIT_DEPTH / 2.0
 	_num.visible = false
 	add_child(_num)
+	decor = Node3D.new()
+	add_child(decor)
 
 ## Updates visuals; does nothing for unchanged state (cheap to call every refresh).
 func apply(bg: int, value: int, kind: int, notes: int) -> void:
@@ -41,6 +49,7 @@ func apply(bg: int, value: int, kind: int, notes: int) -> void:
 		_box.material_override = _assets.tile_mats[bg]
 		_lift = 0.05 if bg == Assets.Bg.SELECTED else 0.0
 		_box.position.y = _lift
+		decor.position.y = _lift
 		_num.position.y = Layout.TOP_Y + Assets.DIGIT_DEPTH / 2.0 + _lift
 		for n in _note_nodes:
 			n.position.y = Layout.TOP_Y + 0.01 + _lift
@@ -67,15 +76,19 @@ func _update_notes() -> void:
 	if _notes == 0 and _note_nodes.is_empty():
 		return
 	if _note_nodes.is_empty():
-		for d in range(1, 10):
+		var rows := 3 if ndig > 6 else 2
+		for d in range(1, ndig + 1):
 			var n := MeshInstance3D.new()
 			n.mesh = _assets.note_meshes[d]
 			n.material_override = _assets.text_mats[Assets.Kind.NOTE]
 			n.rotation_degrees = Vector3(-90, 0, 0)
-			n.position = Vector3(((d - 1) % 3 - 1) * 0.29, Layout.TOP_Y + 0.01 + _lift, ((d - 1) / 3 - 1) * 0.29)
+			var gx := ((d - 1) % 3 - 1) * 0.29 * note_scale
+			var gz := ((d - 1) / 3 - (rows - 1) / 2.0) * 0.29 * note_scale
+			n.position = Vector3(gx, Layout.TOP_Y + 0.01 + _lift, gz) + note_shift
+			n.scale = Vector3.ONE * note_scale
 			add_child(n)
 			_note_nodes.append(n)
-	for d in 9:
+	for d in ndig:
 		_note_nodes[d].visible = (_notes & (1 << d)) != 0 and _value == 0
 
 # --- animations ------------------------------------------------------------

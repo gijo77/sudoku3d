@@ -73,7 +73,7 @@ func _cell_pos(i: int) -> Vector3:
 func set_state(model, selected: int) -> void:
 	var sel_digit: int = model.grid[selected] if selected >= 0 else 0
 	for i in tiles.size():
-		var bg: int = Assets.Bg.NORMAL
+		var bg: int = _normal_bg(i)
 		if selected >= 0:
 			if i == selected:
 				bg = Assets.Bg.SELECTED
@@ -84,6 +84,10 @@ func set_state(model, selected: int) -> void:
 		var kind: int = Assets.Kind.GIVEN if model.is_given(i) else \
 			(Assets.Kind.WRONG if model.is_wrong(i) else Assets.Kind.PLAYER)
 		tiles[i].apply(bg, model.grid[i], kind, model.notes[i])
+
+## Background of an unhighlighted tile (variants tint some cells).
+func _normal_bg(_i: int) -> int:
+	return Assets.Bg.NORMAL
 
 ## Ray from a screen position (viewport coords) onto the tile-top plane -> cell or -1.
 func pick(camera: Camera3D, screen_pos: Vector2) -> int:

@@ -182,11 +182,11 @@ func _cube_card() -> Control:
 	var col := UI.vbox(6)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_child(UI.title_label("Cube Sudoku", 46))
-	col.add_child(UI.dim("4 × 4 × 4 · rotate the grid in 3D", 33))
+	col.add_child(UI.title_label("More puzzles", 46))
+	col.add_child(UI.dim("Cube · Killer · Diagonal · 6 × 6", 33))
 	row.add_child(col)
-	row.add_child(UI.chip("Bonus", p["accent"], Color(0, 0, 0, 0), Color(p["accent"], 0.5)))
-	return UI.card_button(row, func(): Nav.go("res://scenes/difficulty.tscn", {"cube": true}))
+	row.add_child(UI.chip("New", p["accent"], Color(0, 0, 0, 0), Color(p["accent"], 0.5)))
+	return UI.card_button(row, func(): Nav.go("res://scenes/difficulty.tscn", {"kind": "cube"}))
 
 func on_back() -> void:
 	get_tree().quit()

@@ -15,6 +15,7 @@ const Cube := preload("res://scripts/logic/cube_sudoku.gd")
 const Glyph := preload("res://scripts/ui/glyph_icon.gd")
 const RewardsData := preload("res://scripts/game/rewards_data.gd")
 const HowToPlay := preload("res://scripts/ui/how_to_play.gd")
+const Variant := preload("res://scripts/logic/variant.gd")
 const MEDAL_GLYPHS := {"winner": "trophy", "flawless": "shield", "streak": "flame", "cube": "cube", "speed": "bolt", "expert": "star"}
 
 ## Cube Sudoku stats are stored under difficulty + this offset.
@@ -56,6 +57,9 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if "--cube" in args:                       # screenshot helpers (see _demo)
 		p = {"mode": "cube", "difficulty": 1}
+	for k in Variant.KINDS:
+		if "--" + k in args:
+			p = {"mode": k, "difficulty": 1}
 	if "--dark" in args:
 		Settings.theme_name = "pop_dark"
 		ThemeManager.apply()
@@ -65,7 +69,16 @@ func _ready() -> void:
 		saved = SaveGame.load_game()
 		want = saved.get("mode", "new")
 	mode = want
-	model = Model.new(Cube if mode == "cube" else null)
+	var rules = Cube if mode == "cube" else null
+	var fresh := {}
+	if mode in Variant.KINDS:
+		if not saved.is_empty() and saved["model"].has("variant"):
+			rules = Variant.from_data(saved["model"]["variant"])
+		else:
+			saved = {}
+			fresh = Variant.generate(mode, p.get("difficulty", Generator.Difficulty.EASY))
+			rules = Variant.from_data(fresh["variant"])
+	model = Model.new(rules)
 	_build_ui()
 	match want:
 		"cube":
@@ -77,6 +90,9 @@ func _ready() -> void:
 		"weekly":
 			if saved.is_empty() or not _resume():
 				_start_weekly()
+		"killer", "diagonal", "mini":
+			if saved.is_empty() or not _resume():
+				_begin(fresh)
 		_:
 			if saved.is_empty() or not _resume():
 				_start_new(p.get("difficulty", Generator.Difficulty.MEDIUM))
@@ -86,6 +102,10 @@ func _ready() -> void:
 		_demo()
 	elif Settings.first_time(_topic()):
 		_show_how_to()
+
+## Puzzle family for the New game screen ("classic", "cube", "killer", ...).
+func _kind() -> String:
+	return mode if mode == "cube" or mode in Variant.KINDS else "classic"
 
 ## How-to-play topic for the current mode.
 func _topic() -> String:
@@ -185,6 +205,8 @@ func _build_ui() -> void:
 		cont.add_child(vp)
 		var w := BoardWorld.new()
 		w.cube = mode == "cube"
+		if mode in Variant.KINDS:
+			w.variant = model.rules
 		vp.add_child(w)
 		w.cell_tapped.connect(_on_cell_tapped)
 		view = w
@@ -382,9 +404,13 @@ func _title_text() -> String:
 		return "Weekly · " + daily_key.substr(5)
 	if mode == "cube":
 		return "Cube · " + Generator.NAMES[model.difficulty]
+	if mode in Variant.KINDS:
+		return Variant.NAMES[mode] + " · " + Generator.NAMES[model.difficulty]
 	return Generator.NAMES[model.difficulty] + " · Classic"
 
 func _stats_key() -> int:
+	if mode in Variant.KINDS:
+		return model.difficulty + Variant.STATS_OFFSET[mode]
 	return model.difficulty + (CUBE_STATS_OFFSET if mode == "cube" else 0)
 
 func _resume() -> bool:
@@ -403,7 +429,7 @@ func _resume() -> bool:
 func _restart() -> void:
 	_set_paused(false)
 	locked_digit = -1
-	_begin({"puzzle": model.givens, "solution": model.solution, "difficulty": model.difficulty, "seed": model.seed_value})
+	_begin({"puzzle": model.givens, "solution": model.solution, "difficulty": model.difficulty, "seed": model.seed_value, "variant": model.extra})
 
 func _to_menu() -> void:
 	_save()
@@ -489,7 +515,7 @@ func _finish(won: bool) -> void:
 		first_weekly = Stats.data.record_weekly(daily_key, model.elapsed)
 	Stats.save()
 	var reward: Dictionary = Rewards.data.apply_result(model.difficulty, won, model.mistakes, model.elapsed,
-		mode == "cube", first_daily, Stats.data.daily_streak(UI.today_key()), first_weekly)
+		mode == "cube", first_daily, Stats.data.daily_streak(UI.today_key()), first_weekly, mode in Variant.KINDS)
 	Rewards.save()
 	PlayGames.sync()   # achievements, leaderboards, cloud save (no-op when not signed in)
 	if won:
@@ -514,6 +540,8 @@ func _level_text() -> String:
 		return "Daily" if daily_key == UI.today_key() else "Archive"
 	if mode == "weekly":
 		return "Weekly challenge"
+	if mode in Variant.KINDS:
+		return Variant.NAMES[mode] + " " + Generator.NAMES[model.difficulty]
 	return ("Cube " if mode == "cube" else "") + Generator.NAMES[model.difficulty]
 
 func _build_win(res: Dictionary, new_best: bool, first_daily: bool) -> void:
@@ -554,7 +582,7 @@ func _build_win(res: Dictionary, new_best: bool, first_daily: bool) -> void:
 		t.add_child(UI.title_label("Unlocked: %s theme" % ThemeManager.PALETTES[key]["label"], 44, HORIZONTAL_ALIGNMENT_CENTER, p["accent"]))
 		v.add_child(t)
 	v = outer
-	v.add_child(UI.primary("Next puzzle", func(): Nav.go("res://scenes/difficulty.tscn", {"cube": mode == "cube"})))
+	v.add_child(UI.primary("Next puzzle", func(): Nav.go("res://scenes/difficulty.tscn", {"kind": _kind()})))
 	var row := UI.hbox(26)
 	var r1 := UI.button("View rewards", func(): Nav.go("res://scenes/rewards.tscn"))
 	var r2 := UI.button("Main menu", _to_menu)
@@ -666,7 +694,7 @@ func _build_loss(res: Dictionary) -> void:
 	v.add_child(UI.spacer())
 	v.add_child(UI.primary("Try this grid again", _restart, 154, "undo"))
 	var row := UI.hbox(26)
-	var r1 := UI.button("New game", func(): Nav.go("res://scenes/difficulty.tscn", {"cube": mode == "cube"}))
+	var r1 := UI.button("New game", func(): Nav.go("res://scenes/difficulty.tscn", {"kind": _kind()}))
 	var r2 := UI.button("Main menu", _to_menu)
 	for b in [r1, r2]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -865,7 +893,7 @@ func _demo() -> void:
 	for n in 4:
 		_on_hint()
 	selected = -1
-	for i in 81:
+	for i in model.cells:
 		if model.grid[i] == 0:
 			selected = i
 			break
@@ -874,7 +902,7 @@ func _demo() -> void:
 	var j := selected + 1
 	while model.grid[j] != 0:
 		j += 1
-	model.place(j, (model.solution[j] % 9) + 1)
+	model.place(j, (model.solution[j] % model.digits) + 1)
 	_refresh()
 	view.play_result(Model.Result.PLACED_WRONG, j)
 	if use_3d:

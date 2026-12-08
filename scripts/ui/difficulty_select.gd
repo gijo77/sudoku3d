@@ -6,19 +6,33 @@ const UI := preload("res://scripts/ui/ui_kit.gd")
 const Generator := preload("res://scripts/logic/generator.gd")
 const Cube := preload("res://scripts/logic/cube_sudoku.gd")
 const RewardsData := preload("res://scripts/game/rewards_data.gd")
+const Variant := preload("res://scripts/logic/variant.gd")
+
+const KINDS := ["classic", "cube", "killer", "diagonal", "mini"]
+const KIND_LABELS := ["Classic", "Cube", "Killer", "Diagonal", "6 × 6"]
+const TIPS := {
+	"classic": "Beat the par time to count toward the Speedster medal. Finish with no mistakes for +30 XP.",
+	"cube": "Each layer is a 4 × 4 Sudoku, and every vertical pillar holds 1 to 4 once. Drag to orbit the cube.",
+	"killer": "Digits in each dashed cage add up to its small sum and never repeat. Harder levels start with almost no digits.",
+	"diagonal": "Classic rules plus both long diagonals hold 1 to 9 once. The tinted tiles mark the diagonals.",
+	"mini": "A quick 6 × 6 grid with 2 × 3 boxes and the digits 1 to 6. Great for a short break.",
+}
 
 const LEVEL_COLORS := [Color("4BE3A0"), Color("3EE6FF"), Color("9B8CFF"), Color("FF6FA8"), Color("FF8A3D")]
 
-var cube := false
+var kind := "classic"
 var _list: VBoxContainer
 var _tip: Label
 
 func _ready() -> void:
-	cube = Nav.params.get("cube", false)
-	var v := UI.make_screen(self, "New game", "Select protocol", on_back)
-	v.add_child(UI.segmented(["Classic 9 × 9", "Cube 4 × 4 × 4"], 1 if cube else 0, func(i: int) -> void:
-		cube = i == 1
-		_fill()))
+	kind = Nav.params.get("kind", "cube" if Nav.params.get("cube", false) else "classic")
+	var v := UI.make_screen(self, "New game", "Choose a puzzle", on_back)
+	var seg := UI.segmented(KIND_LABELS, KINDS.find(kind), func(i: int) -> void:
+		kind = KINDS[i]
+		_fill(), 104)
+	for b in seg.get_child(0).get_children():
+		b.add_theme_font_size_override("font_size", 29)
+	v.add_child(seg)
 	_list = UI.vbox(33)
 	v.add_child(_list)
 	var tip_card := UI.card(40, Color(ThemeManager.palette["accent2"], 0.3))
@@ -42,8 +56,7 @@ func _fill() -> void:
 		c.queue_free()
 	for d in Generator.NAMES:
 		_list.add_child(_level_card(d))
-	_tip.text = ("Each layer is a 4 × 4 Sudoku, and every vertical pillar holds 1 to 4 once. Drag to orbit the cube."
-		if cube else "Beat the par time to count toward the Speedster medal. Finish with no mistakes for +30 XP.")
+	_tip.text = TIPS[kind]
 
 func _level_card(d: int) -> Control:
 	var p: Dictionary = ThemeManager.palette
@@ -64,22 +77,25 @@ func _level_card(d: int) -> Control:
 	mid.alignment = BoxContainer.ALIGNMENT_CENTER
 	var name_row := UI.hbox(22)
 	name_row.add_child(UI.title_label(Generator.NAMES[d], 55))
-	var clues: int = Cube.TARGET_CLUES[d] if cube else Generator.TARGET_CLUES[d]
-	var cl := UI.mono("%d%s clues" % [clues, " of 64" if cube else ""], 25)
+	var cube := kind == "cube"
+	var clues: int = Cube.TARGET_CLUES[d] if cube else (Variant.TARGET_CLUES[kind][d] if kind in Variant.KINDS else Generator.TARGET_CLUES[d])
+	var cl := UI.mono("%d%s %s" % [clues, " of 64" if cube else "", "digits" if kind == "killer" else "clues"], 25)
 	cl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	name_row.add_child(cl)
 	mid.add_child(name_row)
-	var best: float = Stats.data.best_time(d + (10 if cube else 0))
+	var off: int = Variant.STATS_OFFSET[kind] if kind in Variant.KINDS else (10 if cube else 0)
+	var best: float = Stats.data.best_time(d + off)
 	mid.add_child(UI.dim("Best %s" % UI.fmt_time(best) if best >= 0.0 else "No record yet", 33))
 	row.add_child(mid)
 	var right := UI.vbox(10)
 	right.alignment = BoxContainer.ALIGNMENT_CENTER
 	var xp := (70 if cube else 60) + int(RewardsData.DIFFICULTY_BONUS[d])
 	right.add_child(UI.mono("+%d XP" % xp, 28, p["reward"], HORIZONTAL_ALIGNMENT_RIGHT))
-	var par := "4 × 4 layers" if cube else "Par %d min" % int(RewardsData.PAR_TIMES[d] / 60.0)
+	var par: String = {"cube": "4 × 4 layers", "killer": "Cages + sums", "diagonal": "+ 2 diagonals", "mini": "Quick game"}.get(kind,
+		"Par %d min" % int(RewardsData.PAR_TIMES[d] / 60.0))
 	right.add_child(UI.mono(par, 24, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_RIGHT))
 	row.add_child(right)
-	var b := UI.card_button(row, func(): Nav.start_game({"mode": "cube" if cube else "new", "difficulty": d}))
+	var b := UI.card_button(row, func(): Nav.start_game({"mode": "new" if kind == "classic" else kind, "difficulty": d}))
 	# accent strip on the left edge
 	var strip := ColorRect.new()
 	strip.color = col

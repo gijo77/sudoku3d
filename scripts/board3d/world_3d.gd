@@ -7,10 +7,13 @@ signal cell_tapped(idx: int)
 const Board := preload("res://scripts/board3d/board_view_3d.gd")
 const Orbit := preload("res://scripts/board3d/orbit_camera.gd")
 const CubeBoard := preload("res://scripts/board3d/cube_board_view.gd")
+const VariantBoard := preload("res://scripts/board3d/variant_board_view.gd")
 
 
 ## Set before adding to the tree: true shows the 4x4x4 Cube Sudoku board.
 var cube := false
+## Set before adding to the tree for Killer / Diagonal / 6 x 6 (a Variant rules instance).
+var variant = null
 var board
 var rig
 
@@ -54,12 +57,18 @@ func _ready() -> void:
 	floor_mesh.material_override = fm
 	add_child(floor_mesh)
 
-	board = CubeBoard.new() if cube else Board.new()
+	if variant != null:
+		board = VariantBoard.new()
+		board.rules = variant
+	else:
+		board = CubeBoard.new() if cube else Board.new()
 	add_child(board)
 	rig = Orbit.new()
 	if cube:
 		rig.default_pitch = 46.0
 		rig.default_dist = 15.0
+	elif variant != null and variant.N == 6:
+		rig.default_dist *= 0.72
 	add_child(rig)
 	rig.tapped.connect(_on_tapped)
 

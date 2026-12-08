@@ -28,6 +28,8 @@ var elapsed := 0.0
 var difficulty := Generator.Difficulty.MEDIUM
 var seed_value := 0
 var status := Status.PLAYING
+## Variant description (killer cages etc.), saved with the game. {} for Classic / Cube.
+var extra := {}
 
 var _undo: Array = []
 var _redo: Array = []
@@ -48,6 +50,7 @@ func start(data: Dictionary) -> void:
 	notes.resize(cells)
 	difficulty = data.get("difficulty", Generator.Difficulty.MEDIUM)
 	seed_value = data.get("seed", 0)
+	extra = data.get("variant", {})
 	mistakes = 0
 	hints_used = 0
 	elapsed = 0.0
@@ -258,7 +261,7 @@ func to_dict() -> Dictionary:
 		"givens": Array(givens), "solution": Array(solution), "grid": Array(grid),
 		"notes": Array(notes), "mistakes": mistakes, "hints_used": hints_used,
 		"elapsed": elapsed, "difficulty": difficulty, "seed": seed_value,
-		"max_mistakes": max_mistakes,
+		"max_mistakes": max_mistakes, "variant": extra,
 	}
 
 func from_dict(d: Dictionary) -> void:
@@ -272,6 +275,7 @@ func from_dict(d: Dictionary) -> void:
 	difficulty = int(d["difficulty"])
 	seed_value = int(d["seed"])
 	max_mistakes = int(d.get("max_mistakes", MAX_MISTAKES))
+	extra = d.get("variant", {})
 	status = Status.PLAYING
 	_undo.clear()
 	_redo.clear()

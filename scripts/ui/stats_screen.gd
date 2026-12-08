@@ -4,24 +4,39 @@ extends Control
 
 const UI := preload("res://scripts/ui/ui_kit.gd")
 const Generator := preload("res://scripts/logic/generator.gd")
+const Variant := preload("res://scripts/logic/variant.gd")
+const KINDS := ["classic", "cube", "killer", "diagonal", "mini"]
+const OFFSETS := [0, 10, 20, 30, 40]
 const LEVEL_COLORS := [Color("4BE3A0"), Color("3EE6FF"), Color("9B8CFF"), Color("FF6FA8"), Color("FF8A3D")]
 
-var cube := false
+var kind := 0
 var _body: VBoxContainer
 
 func _ready() -> void:
-	var seg := UI.segmented(["Classic", "Cube"], 0, _on_kind, 96)
-	seg.custom_minimum_size.x = 420
 	var v := UI.make_screen(self)
-	v.add_child(UI.header("Statistics", "Performance log", Callable(), seg))
+	v.add_child(UI.header("Statistics", "Performance log"))
+	var seg := UI.segmented(["Classic", "Cube", "Killer", "Diagonal", "6 × 6"], 0, _on_kind, 96)
+	for b in seg.get_child(0).get_children():
+		b.add_theme_font_size_override("font_size", 29)
+	v.add_child(seg)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	v.add_child(scroll)
+	var pad := MarginContainer.new()   # room for the cards' hard shadows
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_theme_constant_override("margin_right", 14)
+	pad.add_theme_constant_override("margin_bottom", 16)
+	scroll.add_child(pad)
 	_body = UI.vbox(36)
-	v.add_child(_body)
-	v.add_child(UI.spacer())
+	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_child(_body)
 	v.add_child(UI.nav_dock("Stats"))
 	_fill()
 
 func _on_kind(i: int) -> void:
-	cube = i == 1
+	kind = i
 	_fill()
 
 func _fill() -> void:
@@ -29,7 +44,7 @@ func _fill() -> void:
 		c.queue_free()
 	var s = Stats.data
 	var p: Dictionary = ThemeManager.palette
-	var off := 10 if cube else 0
+	var off: int = OFFSETS[kind]
 	var played := 0
 	var won := 0
 	for d in Generator.NAMES:

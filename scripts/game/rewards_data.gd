@@ -83,7 +83,7 @@ static func tier_for(count: int, tiers: Array) -> int:
 
 ## Records a finished game. Returns what changed so the UI can show it:
 ## {xp, parts: [[label, amount]...], rank_before, rank_after, new_medals: [{id, tier}], new_themes: [key]}
-func apply_result(difficulty: int, won: bool, mistakes: int, time: float, cube: bool, daily_first: bool, streak: int, weekly_first: bool = false) -> Dictionary:
+func apply_result(difficulty: int, won: bool, mistakes: int, time: float, cube: bool, daily_first: bool, streak: int, weekly_first: bool = false, variant: bool = false) -> Dictionary:
 	var parts: Array = []
 	var rank_before := rank()
 	var before := {}
@@ -105,7 +105,7 @@ func apply_result(difficulty: int, won: bool, mistakes: int, time: float, cube: 
 			counters["flawless"] = int(counters["flawless"]) + 1
 		if cube:
 			counters["cube_wins"] = int(counters["cube_wins"]) + 1
-		else:
+		elif not variant:   # par times and the Expert medal are for Classic only
 			if time <= PAR_TIMES[clampi(difficulty, 0, 4)]:
 				counters["fast_wins"] = int(counters["fast_wins"]) + 1
 			if difficulty >= 3:

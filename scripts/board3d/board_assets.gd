@@ -4,7 +4,7 @@ extends RefCounted
 
 const Layout := preload("res://scripts/board3d/board_layout.gd")
 
-enum Bg { NORMAL, PEER, SAME, SELECTED }
+enum Bg { NORMAL, PEER, SAME, SELECTED, DIAG }
 enum Kind { GIVEN, PLAYER, WRONG, NOTE }
 
 const DIGIT_DEPTH := 0.06
@@ -33,6 +33,7 @@ func _init() -> void:
 		_mat(pal["peer"], 0.45, 0.25 * e),
 		_mat(pal["same"], 0.45, 0.45 * e),
 		_mat(pal["sel"], 0.35, 0.85 * e),
+		_mat(Color(pal["tile"]).lerp(Color("B79CFF"), 0.38), 0.45, 0.1 * e),   # diagonal cells: lilac, apart from the sky "same digit" tint
 	]
 	text_mats = [
 		_mat(pal["given"], 0.4, 0.12 * e),
@@ -65,6 +66,24 @@ func _mat(color: Color, roughness: float, emission: float = 0.0, metallic: float
 		m.emission = color
 		m.emission_energy_multiplier = emission
 	return m
+
+var _sum_meshes := {}
+var _cage_mat: StandardMaterial3D
+
+## Small cage-sum label for Killer Sudoku.
+func sum_mesh(n: int) -> TextMesh:
+	if not _sum_meshes.has(n):
+		_sum_meshes[n] = _text_mesh(str(n), 120, 0.0030, 0.01)
+	return _sum_meshes[n]
+
+## Unshaded ink for the dashed killer cage outlines and sums.
+func cage_mat() -> StandardMaterial3D:
+	if _cage_mat == null:
+		_cage_mat = StandardMaterial3D.new()
+		_cage_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_cage_mat.albedo_color = ThemeManager.palette["given"]
+		_cage_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return _cage_mat
 
 ## Thin glowing bar material (box dividers and the board rim).
 func line_mat() -> StandardMaterial3D:
