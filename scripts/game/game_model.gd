@@ -146,23 +146,61 @@ func auto_notes() -> int:
 	_commit(changes, 0)
 	return changes.size()
 
-## Reveals a correct digit. Uses `idx` if it is an editable cell, otherwise
-## finds a logical hint. Returns the cell index, or -1 if nothing to hint.
-func hint(idx: int = -1) -> int:
+## Works out the next hint and why, without changing the grid.
+## Looks at `idx` if it is an editable cell, otherwise the whole board.
+## Returns {index, value, technique: "naked_single" | "hidden_single" | "reveal",
+## unit: "row" | "column" | "box" | ...} or {} when nothing is left.
+func hint_info(idx: int = -1) -> Dictionary:
 	if status != Status.PLAYING:
-		return -1
-	if idx < 0 or not is_editable(idx):
-		var clean := givens.duplicate()
+		return {}
+	# Only correct digits count, so a wrong entry never misleads the hint.
+	var clean := givens.duplicate()
+	for i in cells:
+		if is_correct(i):
+			clean[i] = grid[i]
+	var cand := PackedInt32Array()
+	cand.resize(cells)
+	for i in cells:
+		if clean[i] == 0:
+			var used := 0
+			for j in cells:
+				if clean[j] != 0 and j != i and rules.is_peer(i, j):
+					used |= 1 << (clean[j] - 1)
+			cand[i] = ((1 << digits) - 1) & ~used
+	var targets := []
+	if idx >= 0 and is_editable(idx):
+		targets.append(idx)
+	else:
 		for i in cells:
-			if is_correct(i):
-				clean[i] = grid[i]
-		var h: Dictionary = rules.find_hint(clean, solution)
-		if h.is_empty():
-			return -1
-		idx = h["index"]
+			if clean[i] == 0:
+				targets.append(i)
+	if targets.is_empty():
+		return {}
+	for i in targets:
+		var m: int = cand[i]
+		if m != 0 and (m & (m - 1)) == 0:
+			return {"index": i, "value": solution[i], "technique": "naked_single", "unit": ""}
+	for i in targets:
+		var bit := 1 << (solution[i] - 1)
+		for unit in rules.units_at(i):
+			var only := true
+			for j in unit:
+				if j != i and clean[j] == 0 and (cand[j] & bit) != 0:
+					only = false
+					break
+			if only:
+				return {"index": i, "value": solution[i], "technique": "hidden_single", "unit": rules.unit_name(unit)}
+	var t: int = targets[0]
+	return {"index": t, "value": solution[t], "technique": "reveal", "unit": ""}
+
+## Reveals a correct digit (see hint_info). Returns the cell index, or -1.
+func hint(idx: int = -1) -> int:
+	var h := hint_info(idx)
+	if h.is_empty():
+		return -1
 	hints_used += 1
-	_set_value(idx, solution[idx], false)
-	return idx
+	_set_value(h["index"], h["value"], false)
+	return h["index"]
 
 func undo() -> bool:
 	if not can_undo():

@@ -86,6 +86,16 @@ static func units_at(idx: int) -> Array:
 			out.append(u)
 	return out
 
+## "row", "column", "box" (within a layer) or "pillar" (through the layers).
+static func unit_name(unit: Array) -> String:
+	if z_of(unit[0]) != z_of(unit[1]):
+		return "pillar"
+	if y_of(unit[0]) == y_of(unit[1]) and y_of(unit[0]) == y_of(unit[3]):
+		return "row"
+	if x_of(unit[0]) == x_of(unit[1]) and x_of(unit[0]) == x_of(unit[3]):
+		return "column"
+	return "box"
+
 static func empty_grid() -> PackedInt32Array:
 	var g := PackedInt32Array()
 	g.resize(CELLS)

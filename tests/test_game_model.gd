@@ -191,3 +191,15 @@ func test_unlimited_mistakes() -> void:
 	var m2 = Model.new()
 	m2.from_dict(d)
 	assert_eq(m2.max_mistakes, 0, "limit saved")
+
+func test_hint_explains_with_logic() -> void:
+	var m = _new()
+	var h: Dictionary = m.hint_info()
+	assert_true(h["technique"] in ["naked_single", "hidden_single"], "easy puzzle has a logical hint")
+	assert_eq(h["value"], m.solution[h["index"]], "hint value is the solution")
+	if h["technique"] == "hidden_single":
+		assert_true(h["unit"] in ["row", "column", "box"], "unit named")
+	var before: int = m.grid[h["index"]]
+	assert_eq(before, 0, "hint_info does not change the grid")
+	assert_eq(m.hint(), h["index"], "hint places the explained cell")
+	assert_eq(m.hints_used, 1, "counted")

@@ -14,6 +14,7 @@ const UI := preload("res://scripts/ui/ui_kit.gd")
 const Cube := preload("res://scripts/logic/cube_sudoku.gd")
 const Glyph := preload("res://scripts/ui/glyph_icon.gd")
 const RewardsData := preload("res://scripts/game/rewards_data.gd")
+const HowToPlay := preload("res://scripts/ui/how_to_play.gd")
 const MEDAL_GLYPHS := {"winner": "trophy", "flawless": "shield", "streak": "flame", "cube": "cube", "speed": "bolt", "expert": "star"}
 
 ## Cube Sudoku stats are stored under difficulty + this offset.
@@ -80,6 +81,21 @@ func _ready() -> void:
 	_apply_settings()
 	if "--demo" in OS.get_cmdline_user_args():
 		_demo()
+	elif Settings.first_time(_topic()):
+		_show_how_to()
+
+## How-to-play topic for the current mode.
+func _topic() -> String:
+	return mode if mode in ["cube", "killer", "diagonal", "mini"] else "classic"
+
+var _howto: Control
+
+func _show_how_to() -> void:
+	var was_paused := paused
+	paused = true
+	_howto = HowToPlay.open(self, _topic(), func() -> void:
+		_howto = null
+		paused = was_paused)
 
 func _process(delta: float) -> void:
 	if paused:
@@ -298,6 +314,8 @@ func _build_pause_overlay() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(b)
 	btns.add_child(row)
+	var help := UI.icon_button("How to play", "help", func(): _show_how_to(), 120, 44, true)
+	btns.add_child(help)
 	c.add_child(btns)
 	v.add_child(UI.mono("Progress is saved automatically", 25, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
 
@@ -730,8 +748,27 @@ func _on_notes() -> void:
 	l.text = "NOTES"
 	l.add_theme_color_override("font_color", ThemeManager.palette["accent2"] if notes_mode else ThemeManager.palette["text"])
 
+## Words for the units a cell belongs to, used in hint explanations.
+func _units_phrase() -> String:
+	match mode:
+		"cube": return "row, column, box or pillar"
+		"diagonal": return "row, column, box or diagonal"
+		"killer": return "row, column, box or cage"
+	return "row, column or box"
+
+func _hint_text(h: Dictionary) -> String:
+	match h["technique"]:
+		"naked_single":
+			return "Only %d fits here: every other digit is already in this cell's %s." % [h["value"], _units_phrase()]
+		"hidden_single":
+			return "%d has nowhere else to go in this %s." % [h["value"], h["unit"]]
+	return "No simple step here, so the hint reveals the answer: %d." % h["value"]
+
 func _on_hint() -> void:
+	var info: Dictionary = model.hint_info(selected)
 	var idx: int = model.hint(selected)
+	if idx >= 0:
+		_toast(_hint_text(info), 4.5)
 	if idx >= 0:
 		selected = idx
 	_refresh()
@@ -746,7 +783,9 @@ func _on_hint() -> void:
 
 ## Android back button / Escape.
 func on_back() -> void:
-	if _end_overlay.visible:
+	if is_instance_valid(_howto):
+		_howto.on_back()
+	elif _end_overlay.visible:
 		_to_menu()
 	elif paused:
 		_set_paused(false)

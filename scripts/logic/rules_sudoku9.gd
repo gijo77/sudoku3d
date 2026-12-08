@@ -27,3 +27,11 @@ static func units_at(idx: int) -> Array:
 
 static func find_hint(grid: PackedInt32Array, solution: PackedInt32Array) -> Dictionary:
 	return Solver.find_hint(grid, solution)
+
+## "row", "column" or "box" for one of the units from units_at().
+static func unit_name(unit: Array) -> String:
+	if Solver.row_of(unit[0]) == Solver.row_of(unit[1]):
+		return "row"
+	if Solver.col_of(unit[0]) == Solver.col_of(unit[1]):
+		return "column"
+	return "box"

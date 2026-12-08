@@ -5,6 +5,9 @@ const UI := preload("res://scripts/ui/ui_kit.gd")
 const Glyph := preload("res://scripts/ui/glyph_icon.gd")
 const RewardsData := preload("res://scripts/game/rewards_data.gd")
 
+const HowToPlay := preload("res://scripts/ui/how_to_play.gd")
+var _howto: Control
+
 const PRIVACY_URL := "https://gijo77.github.io/sudoku3d/"
 
 func _ready() -> void:
@@ -17,6 +20,7 @@ func _ready() -> void:
 	tv.add_child(UI.mono("Theme", 25))
 	tv.add_child(_theme_row())
 	v.add_child(tv)
+	v.add_child(_help_row())
 	v.add_child(_privacy_row())
 	v.add_child(UI.spacer())
 	v.add_child(UI.nav_dock("Settings"))
@@ -88,6 +92,17 @@ func _theme_row() -> Control:
 		row.add_child(b)
 	return row
 
+func _help_row() -> Control:
+	var row := UI.hbox(32)
+	var ic: Control = Glyph.make("help", 56, ThemeManager.palette["accent"])
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(ic)
+	var l := UI.label("How to play", 40)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+	return UI.card_button(row, func(): _howto = HowToPlay.open(self, "classic", Callable(), true))
+
 func _privacy_row() -> Control:
 	var p: Dictionary = ThemeManager.palette
 	var row := UI.hbox(32)
@@ -104,4 +119,7 @@ func _privacy_row() -> Control:
 	return UI.card_button(row, func(): OS.shell_open(PRIVACY_URL))
 
 func on_back() -> void:
+	if is_instance_valid(_howto):
+		_howto.on_back()
+		return
 	Nav.go("res://scenes/main_menu.tscn")
