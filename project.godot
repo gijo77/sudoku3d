@@ -45,11 +45,11 @@ window/handheld/orientation=1
 
 enabled=PackedStringArray("res://addons/GodotPlayGameServices/plugin.cfg")
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://assets/i18n/strings.es.translation", "res://assets/i18n/strings.pt.translation", "res://assets/i18n/strings.de.translation", "res://assets/i18n/strings.fr.translation", "res://assets/i18n/strings.it.translation", "res://assets/i18n/strings.id.translation")
+
 [rendering]
 
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
-
-[internationalization]
-
-locale/translations=PackedStringArray("res://assets/i18n/strings.es.translation", "res://assets/i18n/strings.pt.translation", "res://assets/i18n/strings.de.translation", "res://assets/i18n/strings.fr.translation", "res://assets/i18n/strings.it.translation", "res://assets/i18n/strings.id.translation")
