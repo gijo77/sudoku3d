@@ -117,7 +117,7 @@ static func heading(text: String, size: int = 84) -> Label:
 
 ## Small upper-case HUD label.
 static func mono(text: String, size: int = 28, color: Color = Color(0, 0, 0, 0), align: int = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := label(text.to_upper(), size, align, color if color.a > 0.0 else ThemeManager.palette["dim"])
+	var l := label(TranslationServer.translate(text).to_upper(), size, align, color if color.a > 0.0 else ThemeManager.palette["dim"])
 	l.add_theme_font_override("font", ThemeManager.font_mono)
 	l.add_theme_font_size_override("font_size", text_size(size, 1.1))
 	return l

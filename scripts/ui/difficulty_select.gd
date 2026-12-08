@@ -79,20 +79,20 @@ func _level_card(d: int) -> Control:
 	name_row.add_child(UI.title_label(Generator.NAMES[d], 55))
 	var cube := kind == "cube"
 	var clues: int = Cube.TARGET_CLUES[d] if cube else (Variant.TARGET_CLUES[kind][d] if kind in Variant.KINDS else Generator.TARGET_CLUES[d])
-	var cl := UI.mono("%d%s %s" % [clues, " of 64" if cube else "", "digits" if kind == "killer" else "clues"], 25)
+	var cl := UI.mono((tr("%d of 64 clues") if cube else (tr("%d digits") if kind == "killer" else tr("%d clues"))) % clues, 25)
 	cl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	name_row.add_child(cl)
 	mid.add_child(name_row)
 	var off: int = Variant.STATS_OFFSET[kind] if kind in Variant.KINDS else (10 if cube else 0)
 	var best: float = Stats.data.best_time(d + off)
-	mid.add_child(UI.dim("Best %s" % UI.fmt_time(best) if best >= 0.0 else "No record yet", 33))
+	mid.add_child(UI.dim(tr("Best %s") % UI.fmt_time(best) if best >= 0.0 else "No record yet", 33))
 	row.add_child(mid)
 	var right := UI.vbox(10)
 	right.alignment = BoxContainer.ALIGNMENT_CENTER
 	var xp := (70 if cube else 60) + int(RewardsData.DIFFICULTY_BONUS[d])
-	right.add_child(UI.mono("+%d XP" % xp, 28, p["reward"], HORIZONTAL_ALIGNMENT_RIGHT))
+	right.add_child(UI.mono(tr("+%d XP") % xp, 28, p["reward"], HORIZONTAL_ALIGNMENT_RIGHT))
 	var par: String = {"cube": "4 × 4 layers", "killer": "Cages + sums", "diagonal": "+ 2 diagonals", "mini": "Quick game"}.get(kind,
-		"Par %d min" % int(RewardsData.PAR_TIMES[d] / 60.0))
+		tr("Par %d min") % int(RewardsData.PAR_TIMES[d] / 60.0))
 	right.add_child(UI.mono(par, 24, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_RIGHT))
 	row.add_child(right)
 	var b := UI.card_button(row, func(): Nav.start_game({"mode": "new" if kind == "classic" else kind, "difficulty": d}))

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Sudoku 3D"
-config/version="1.4.0"
+config/version="1.5.0"
 run/main_scene="res://scenes/splash.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")
@@ -49,3 +49,7 @@ enabled=PackedStringArray("res://addons/GodotPlayGameServices/plugin.cfg")
 
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://assets/i18n/strings.es.translation", "res://assets/i18n/strings.pt.translation", "res://assets/i18n/strings.de.translation", "res://assets/i18n/strings.fr.translation", "res://assets/i18n/strings.it.translation", "res://assets/i18n/strings.id.translation")

@@ -83,7 +83,7 @@ func _build() -> void:
 	art.custom_minimum_size = Vector2(0, 560)
 	art.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.add_child(art)
-	_body.add_child(UI.mono("Step %d of %d" % [page + 1, pages.size()], 26, ThemeManager.palette["accent"]))
+	_body.add_child(UI.mono(tr("Step %d of %d") % [page + 1, pages.size()], 26, ThemeManager.palette["accent"]))
 	_body.add_child(UI.title_label(pg[0], 66))
 	var txt := UI.dim(pg[1], 38)
 	txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

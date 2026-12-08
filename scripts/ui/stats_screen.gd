@@ -67,7 +67,7 @@ func _fill() -> void:
 		var name_col := UI.vbox(2)
 		name_col.add_child(UI.title_label(Generator.NAMES[d], 42))
 		var ws: Dictionary = s.win_streak(d + off)
-		name_col.add_child(UI.dim("%d played" % n if ws["best"] < 2 else "%d played · best run %d" % [n, ws["best"]], 28))
+		name_col.add_child(UI.dim(tr("%d played") % n if ws["best"] < 2 else tr("%d played · best run %d") % [n, ws["best"]], 28))
 		var bar_row := UI.hbox(22)
 		var b: Control = UI.bar(rate if n > 0 else 0.0, LEVEL_COLORS[d], 16)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -79,7 +79,7 @@ func _fill() -> void:
 		bt.add_child(UI.title_label(UI.fmt_time(best) if best >= 0.0 else "-", 42, HORIZONTAL_ALIGNMENT_RIGHT))
 		var avg: float = s.avg_time(d + off)
 		if avg >= 0.0:
-			bt.add_child(UI.mono("avg " + UI.fmt_time(avg), 22, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_RIGHT))
+			bt.add_child(UI.mono(tr("avg %s") % UI.fmt_time(avg), 22, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_RIGHT))
 		tv.add_child(_divider())
 		tv.add_child(_row(name_col, bar_row, bt, 126))
 	_body.add_child(table)
@@ -125,7 +125,7 @@ func _daily_card() -> Control:
 	var t := UI.title_label("Daily puzzles", 44)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
-	head.add_child(UI.mono("Last 28 days · %d solved" % solved, 24))
+	head.add_child(UI.mono(tr("Last 28 days · %d solved") % solved, 24))
 	v.add_child(head)
 	var streak: int = s.daily_streak(UI.today_key())
 	var cells := Control.new()

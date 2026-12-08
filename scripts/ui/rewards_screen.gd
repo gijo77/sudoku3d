@@ -86,7 +86,7 @@ func _rank_card() -> Control:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(UI.title_label(RewardsData.title_for_rank(pr["rank"]), 55))
-	col.add_child(UI.dim("%d / %d XP to Rank %d" % [pr["into"], pr["need"], int(pr["rank"]) + 1], 33))
+	col.add_child(UI.dim(tr("%d / %d XP to Rank %d") % [pr["into"], pr["need"], int(pr["rank"]) + 1], 33))
 	col.add_child(UI.mono(_next_unlock(int(pr["rank"])), 24, p["accent"]))
 	row.add_child(col)
 	return card
@@ -101,13 +101,13 @@ func _next_unlock(rank: int) -> String:
 			best_key = k
 	if best_key == "":
 		return "All themes unlocked"
-	return "Rank %d unlocks %s" % [best_rank, ThemeManager.PALETTES[best_key]["label"]]
+	return tr("Rank %d unlocks %s") % [best_rank, tr(ThemeManager.PALETTES[best_key]["label"])]
 
 func _streak_section() -> Control:
 	var p: Dictionary = ThemeManager.palette
 	var v := UI.vbox(20)
 	var streak: int = Stats.data.daily_streak(UI.today_key())
-	v.add_child(_section_title("Daily streak", "%d %s" % [streak, "day" if streak == 1 else "days"], p["reward"]))
+	v.add_child(_section_title("Daily streak", (tr("%d day") if streak == 1 else tr("%d days")) % streak, p["reward"]))
 	var row := UI.hbox(16)
 	v.add_child(row)
 	var today_unix := int(Time.get_unix_time_from_datetime_string(UI.today_key()))
@@ -137,7 +137,7 @@ func _streak_section() -> Control:
 func _medals_section() -> Control:
 	var d = Rewards.data
 	var v := UI.vbox(20)
-	v.add_child(_section_title("Medals", "%d of %d earned" % [d.medals_earned(), RewardsData.MEDALS.size()]))
+	v.add_child(_section_title("Medals", tr("%d of %d earned") % [d.medals_earned(), RewardsData.MEDALS.size()]))
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 22)
@@ -160,8 +160,8 @@ func _medals_section() -> Control:
 func _medal_sub(m: Dictionary, tier: int) -> String:
 	var count: int = int(Rewards.data.counters[m["counter"]])
 	if tier >= 3:
-		return "Gold · %d" % count
-	return "%s %d/%d" % [RewardsData.TIER_NAMES[tier + 1], count, int(m["tiers"][tier])]
+		return tr("Gold · %d") % count
+	return "%s %d/%d" % [tr(RewardsData.TIER_NAMES[tier + 1]), count, int(m["tiers"][tier])]
 
 func _unlocks_section() -> Control:
 	var p: Dictionary = ThemeManager.palette
@@ -195,7 +195,7 @@ func _unlocks_section() -> Control:
 		tile.add_child(inner)
 		cell.add_child(tile)
 		cell.add_child(UI.label(ThemeManager.PALETTES[key]["label"], 31, HORIZONTAL_ALIGNMENT_CENTER))
-		cell.add_child(UI.mono("In use" if cur else ("Open" if open else "Rank %d" % RewardsData.theme_rank(key)), 22, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
+		cell.add_child(UI.mono("In use" if cur else ("Open" if open else tr("Rank %d") % RewardsData.theme_rank(key)), 22, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
 		row.add_child(cell)
 	return v
 

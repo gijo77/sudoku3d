@@ -27,15 +27,28 @@ const KEYS := ["sound", "music", "vibration", "theme_name", "highlight_peers", "
 	"mistake_limit", "large_text", "left_handed", "tutorials_seen", "review_state", "language"]
 
 func _ready() -> void:
+	apply_language()
 	var cfg := ConfigFile.new()
 	if cfg.load(PATH) == OK:
 		for k in KEYS:
 			set(k, cfg.get_value("settings", k, get(k)))
 		look = int(cfg.get_value("settings", "look", 1))
+		apply_language()
 		if look < LOOK_VERSION:
 			# v1.4.0: the Butter Pop redesign becomes the look for everyone once.
 			theme_name = "pop"
 			set_value("look", LOOK_VERSION)
+
+## Languages with in-game translations ("" follows the device).
+const LANGUAGES := [["", "Device"], ["en", "English"], ["es", "Español"], ["pt", "Português"], ["de", "Deutsch"],
+	["fr", "Français"], ["it", "Italiano"], ["id", "Indonesia"]]
+
+func apply_language() -> void:
+	TranslationServer.set_locale(language if language != "" else OS.get_locale_language())
+	var args := OS.get_cmdline_user_args()   # screenshots: -- --lang de
+	var i := args.find("--lang")
+	if i >= 0 and i + 1 < args.size():
+		TranslationServer.set_locale(args[i + 1])
 
 func set_value(key: String, value) -> void:
 	set(key, value)

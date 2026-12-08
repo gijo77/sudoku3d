@@ -399,14 +399,14 @@ func _begin(data: Dictionary) -> void:
 
 func _title_text() -> String:
 	if mode == "daily":
-		return ("Daily · " if daily_key == UI.today_key() else "Archive · ") + daily_key
+		return tr("Daily" if daily_key == UI.today_key() else "Archive") + " · " + daily_key
 	if mode == "weekly":
-		return "Weekly · " + daily_key.substr(5)
+		return tr("Weekly") + " · " + daily_key.substr(5)
 	if mode == "cube":
-		return "Cube · " + Generator.NAMES[model.difficulty]
+		return tr("Cube") + " · " + tr(Generator.NAMES[model.difficulty])
 	if mode in Variant.KINDS:
-		return Variant.NAMES[mode] + " · " + Generator.NAMES[model.difficulty]
-	return Generator.NAMES[model.difficulty] + " · Classic"
+		return tr(Variant.NAMES[mode]) + " · " + tr(Generator.NAMES[model.difficulty])
+	return tr(Generator.NAMES[model.difficulty]) + " · " + tr("Classic")
 
 func _stats_key() -> int:
 	if mode in Variant.KINDS:
@@ -475,7 +475,7 @@ func _refresh() -> void:
 		var b: Button = _pad_buttons[d - 1]
 		if left == 0 and d == locked_digit:
 			locked_digit = -1
-		_pad_badges[d - 1].text = ("locked" if d == locked_digit else str(left)) if left > 0 else "done"
+		_pad_badges[d - 1].text = (tr("locked").to_upper() if d == locked_digit else str(left)) if left > 0 else tr("done").to_upper()
 		b.disabled = left == 0
 		if d == locked_digit:
 			var lk := ThemeManager.fill(ThemeManager.action_color(), 44, 0, false)
@@ -494,7 +494,7 @@ func _refresh() -> void:
 	_timer_label.text = UI.fmt_time(model.elapsed)
 	var f := _filled_frac()
 	_progress.frac = f
-	_progress_label.text = "%d%% FILLED" % int(round(f * 100.0))
+	_progress_label.text = tr("%d%% FILLED") % int(round(f * 100.0))
 	if model.status != Model.Status.PLAYING and not _finished:
 		_finish(model.status == Model.Status.WON)
 	else:
@@ -537,12 +537,12 @@ func _clear_end() -> VBoxContainer:
 
 func _level_text() -> String:
 	if mode == "daily":
-		return "Daily" if daily_key == UI.today_key() else "Archive"
+		return tr("Daily" if daily_key == UI.today_key() else "Archive")
 	if mode == "weekly":
-		return "Weekly challenge"
+		return tr("Weekly challenge")
 	if mode in Variant.KINDS:
-		return Variant.NAMES[mode] + " " + Generator.NAMES[model.difficulty]
-	return ("Cube " if mode == "cube" else "") + Generator.NAMES[model.difficulty]
+		return tr(Variant.NAMES[mode]) + " " + tr(Generator.NAMES[model.difficulty])
+	return (tr("Cube") + " " if mode == "cube" else "") + tr(Generator.NAMES[model.difficulty])
 
 func _build_win(res: Dictionary, new_best: bool, first_daily: bool) -> void:
 	var p: Dictionary = ThemeManager.palette
@@ -555,20 +555,26 @@ func _build_win(res: Dictionary, new_best: bool, first_daily: bool) -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	var outer := v
+	var pad := MarginContainer.new()   # room for the cards' hard shadows
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_theme_constant_override("margin_right", 14)
+	pad.add_theme_constant_override("margin_bottom", 16)
+	scroll.add_child(pad)
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	v = UI.vbox(40)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(v)
+	pad.add_child(v)
 	var head := UI.vbox(12)
-	head.add_child(UI.mono("Grid solved · " + _level_text(), 30, Color("4BE3A0") if not ThemeManager.is_light() else Color("0E8A55"), HORIZONTAL_ALIGNMENT_CENTER))
+	head.add_child(UI.mono(tr("Grid solved") + " · " + _level_text(), 30, Color("4BE3A0") if not ThemeManager.is_light() else Color("0E8A55"), HORIZONTAL_ALIGNMENT_CENTER))
 	head.add_child(UI.title_label("Clean solve" if model.mistakes == 0 else "Solved", 96, HORIZONTAL_ALIGNMENT_CENTER))
-	var sub := "%s · %d %s" % [UI.fmt_time(model.elapsed), model.mistakes, "mistake" if model.mistakes == 1 else "mistakes"]
-	if mode != "cube":
-		sub += " · par %d min" % int(RewardsData.PAR_TIMES[clampi(model.difficulty, 0, 4)] / 60.0)
+	var sub := (tr("%s · %d mistake") if model.mistakes == 1 else tr("%s · %d mistakes")) % [UI.fmt_time(model.elapsed), model.mistakes]
+	if mode == "new":
+		sub += tr(" · par %d min") % int(RewardsData.PAR_TIMES[clampi(model.difficulty, 0, 4)] / 60.0)
 	head.add_child(UI.mono(sub, 27, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
 	if new_best:
 		head.add_child(UI.mono("New best time", 27, p["accent"], HORIZONTAL_ALIGNMENT_CENTER))
 	if first_daily:
-		head.add_child(UI.mono("Daily streak · %d days" % Stats.data.daily_streak(daily_key), 27, p["reward"], HORIZONTAL_ALIGNMENT_CENTER))
+		head.add_child(UI.mono(tr("Daily streak · %d days") % Stats.data.daily_streak(daily_key), 27, p["reward"], HORIZONTAL_ALIGNMENT_CENTER))
 	v.add_child(head)
 	var xp := UI.vbox(0)
 	xp.add_child(UI.title_label("+%d" % res["xp"], 150, HORIZONTAL_ALIGNMENT_CENTER, p["reward"]))
@@ -577,9 +583,11 @@ func _build_win(res: Dictionary, new_best: bool, first_daily: bool) -> void:
 	v.add_child(_xp_card(res))
 	for m in res["new_medals"]:
 		v.add_child(_medal_card(m))
+	if _should_ask_review():
+		v.add_child(_review_card())
 	for key in res["new_themes"]:
 		var t := UI.card(36, Color(p["accent"], 0.5))
-		t.add_child(UI.title_label("Unlocked: %s theme" % ThemeManager.PALETTES[key]["label"], 44, HORIZONTAL_ALIGNMENT_CENTER, p["accent"]))
+		t.add_child(UI.title_label(tr("Unlocked: %s theme") % tr(ThemeManager.PALETTES[key]["label"]), 44, HORIZONTAL_ALIGNMENT_CENTER, p["accent"]))
 		v.add_child(t)
 	v = outer
 	v.add_child(UI.primary("Next puzzle", func(): Nav.go("res://scenes/difficulty.tscn", {"kind": _kind()})))
@@ -590,6 +598,50 @@ func _build_win(res: Dictionary, new_best: bool, first_daily: bool) -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(b)
 	v.add_child(row)
+
+const STORE_URL := "market://details?id=com.aitechplay.sudoku3d"
+const STORE_WEB := "https://play.google.com/store/apps/details?id=com.aitechplay.sudoku3d"
+
+## Ask for a rating after a few wins: first at 3 wins, once more at 15 if the
+## player chose "Not now", then never again. Never tied to rewards.
+func _should_ask_review() -> bool:
+	if "--demo" in OS.get_cmdline_user_args() and not ("--review" in OS.get_cmdline_user_args()):
+		return false
+	var w: int = Stats.data.wins()
+	return (Settings.review_state == 0 and w >= 3) or (Settings.review_state == 1 and w >= 15)
+
+func _review_card() -> Control:
+	var p: Dictionary = ThemeManager.palette
+	var card := UI.card(40)
+	var col := UI.vbox(22)
+	card.add_child(col)
+	var row := UI.hbox(26)
+	var star: Control = Glyph.make("star", 70, p["reward"])
+	star.filled = true
+	star.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(star)
+	var txt := UI.vbox(6)
+	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	txt.add_child(UI.title_label("Enjoying Sudoku 3D?", 46))
+	txt.add_child(UI.dim("A quick rating helps other puzzle fans find the game.", 31))
+	row.add_child(txt)
+	col.add_child(row)
+	var btns := UI.hbox(22)
+	var later := UI.button("Not now", func() -> void:
+		Settings.set_value("review_state", 1 if Settings.review_state == 0 else 2)
+		card.queue_free(), 110)
+	later.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var rate := UI.primary("Rate now", func() -> void:
+		Settings.set_value("review_state", 2)
+		if OS.shell_open(STORE_URL) != OK:
+			OS.shell_open(STORE_WEB)
+		card.queue_free(), 110)
+	rate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rate.size_flags_stretch_ratio = 1.6
+	btns.add_child(later)
+	btns.add_child(rate)
+	col.add_child(btns)
+	return card
 
 ## XP breakdown rows plus the rank bar (earlier XP in cyan, this game's XP in amber).
 func _xp_card(res: Dictionary) -> Control:
@@ -616,7 +668,7 @@ func _xp_card(res: Dictionary) -> Control:
 	var gap := UI.vbox(16)
 	gap.add_child(Control.new())
 	var rr := UI.hbox(10)
-	var rt := UI.title_label("Rank %d · %s" % [pr["rank"], RewardsData.title_for_rank(pr["rank"])], 42)
+	var rt := UI.title_label(tr("Rank %d · %s") % [pr["rank"], tr(RewardsData.title_for_rank(pr["rank"]))], 42)
 	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rr.add_child(rt)
 	var xl := UI.mono("%d / %d XP" % [pr["into"], pr["need"]], 25)
@@ -628,9 +680,9 @@ func _xp_card(res: Dictionary) -> Control:
 	var ranked_up: bool = res["rank_after"] > res["rank_before"]
 	gap.add_child(UI.bar(now, p["reward"], 22, -1.0 if ranked_up else maxf(0.0, before), p["accent"]))
 	if ranked_up:
-		gap.add_child(UI.mono("Rank up · now Rank %d" % res["rank_after"], 26, p["accent"]))
+		gap.add_child(UI.mono(tr("Rank up · now Rank %d") % res["rank_after"], 26, p["accent"]))
 	else:
-		gap.add_child(UI.dim("%d XP to Rank %d · %s" % [int(pr["need"]) - int(pr["into"]), int(pr["rank"]) + 1, RewardsData.title_for_rank(int(pr["rank"]) + 1)], 33))
+		gap.add_child(UI.dim(tr("%d XP to Rank %d · %s") % [int(pr["need"]) - int(pr["into"]), int(pr["rank"]) + 1, tr(RewardsData.title_for_rank(int(pr["rank"]) + 1))], 33))
 	v.add_child(gap)
 	return card
 
@@ -650,10 +702,10 @@ func _medal_card(m: Dictionary) -> Control:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_child(UI.mono("New medal", 26, metal))
-	col.add_child(UI.title_label("%s %s" % [RewardsData.TIER_NAMES[tier], info["name"]], 52))
+	col.add_child(UI.title_label("%s %s" % [tr(RewardsData.TIER_NAMES[tier]), tr(info["name"])], 52))
 	var count: int = int(Rewards.data.counters[info["counter"]])
-	var next := "Top tier reached" if tier >= 3 else "%s at %d" % [RewardsData.TIER_NAMES[tier + 1], int(info["tiers"][tier])]
-	col.add_child(UI.dim("%s · %d so far · %s" % [info["desc"], count, next], 31))
+	var next := "Top tier reached" if tier >= 3 else tr("%s at %d") % [tr(RewardsData.TIER_NAMES[tier + 1]), int(info["tiers"][tier])]
+	col.add_child(UI.dim(tr("%s · %d so far · %s") % [tr(info["desc"]), count, next], 31))
 	row.add_child(col)
 	return card
 
@@ -670,7 +722,7 @@ func _build_loss(res: Dictionary) -> void:
 		hearts.add_child(h)
 	v.add_child(hearts)
 	var head := UI.vbox(16)
-	head.add_child(UI.mono("Signal lost · " + _level_text(), 30, p["wrong"], HORIZONTAL_ALIGNMENT_CENTER))
+	head.add_child(UI.mono(tr("Signal lost") + " · " + _level_text(), 30, p["wrong"], HORIZONTAL_ALIGNMENT_CENTER))
 	head.add_child(UI.title_label("Out of lives", 100, HORIZONTAL_ALIGNMENT_CENTER))
 	head.add_child(UI.dim("Three wrong digits end the run. Your grid is still here if you want another go.", 38, HORIZONTAL_ALIGNMENT_CENTER))
 	v.add_child(head)
@@ -721,7 +773,7 @@ func _on_pad_down(d: int) -> void:
 			Audio.play("click")
 			if Settings.vibration:
 				Input.vibrate_handheld(30)
-			_toast("Tap cells to fill %d · long-press to unlock" % d if locked_digit == d else "Digit unlocked")
+			_toast(tr("Tap cells to fill %d · long-press to unlock") % d if locked_digit == d else "Digit unlocked")
 			_refresh())
 
 func _on_pad(d: int) -> void:
@@ -739,7 +791,7 @@ func _on_auto_notes() -> void:
 	var n: int = model.auto_notes()
 	if n > 0:
 		Audio.play("hint")
-		_toast("Notes filled in %d cells" % n)
+		_toast(tr("Notes filled in %d cells") % n)
 	_refresh()
 
 func _on_digit(d: int) -> void:
@@ -795,7 +847,7 @@ func _on_notes() -> void:
 	notes_mode = _notes_btn.button_pressed
 	var box: Node = _notes_btn.get_child(0)
 	var l: Label = box.get_child(1)
-	l.text = "NOTES"
+	l.text = tr("Notes").to_upper()
 	l.add_theme_color_override("font_color", ThemeManager.palette["accent2"] if notes_mode else ThemeManager.palette["text"])
 
 ## Words for the units a cell belongs to, used in hint explanations.
@@ -809,10 +861,10 @@ func _units_phrase() -> String:
 func _hint_text(h: Dictionary) -> String:
 	match h["technique"]:
 		"naked_single":
-			return "Only %d fits here: every other digit is already in this cell's %s." % [h["value"], _units_phrase()]
+			return tr("Only %d fits here: every other digit is already in this cell's %s.") % [h["value"], tr(_units_phrase())]
 		"hidden_single":
-			return "%d has nowhere else to go in this %s." % [h["value"], h["unit"]]
-	return "No simple step here, so the hint reveals the answer: %d." % h["value"]
+			return tr("%d has nowhere else to go in this %s.") % [h["value"], tr(h["unit"])]
+	return tr("No simple step here, so the hint reveals the answer: %d.") % h["value"]
 
 func _on_hint() -> void:
 	var info: Dictionary = model.hint_info(selected)
@@ -845,7 +897,7 @@ func on_back() -> void:
 ## Pause + save whenever the app loses focus or goes to the background.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		if is_node_ready() and not _finished and not ("--demo" in OS.get_cmdline_user_args()):
+		if is_node_ready() and not _finished and not ("--demo" in OS.get_cmdline_user_args() or "--promo" in OS.get_cmdline_user_args()):
 			_set_paused(true)
 
 ## Desktop convenience: number keys, backspace, arrows, N for notes, Z undo, H hint.

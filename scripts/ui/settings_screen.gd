@@ -16,6 +16,10 @@ func _ready() -> void:
 	v.add_child(_group("Sound and feel", [["Sound effects", "sound", "sound"], ["Music", "music", "music"], ["Vibration", "vibration", "vibration"]]))
 	v.add_child(_group("Play", [["Mistake limit (3 lives)", "mistake_limit", "heart"], ["Left-handed layout", "left_handed", "swap"], ["Large text", "large_text", "text"]]))
 	v.add_child(_group("Board", [["Highlight row, column, box", "highlight_peers", "peers"], ["Highlight same numbers", "highlight_same", "same"], ["High quality 3D", "quality_high", "cube"]]))
+	var lv := UI.vbox(14)
+	lv.add_child(UI.mono("Language", 25))
+	lv.add_child(_language_row())
+	v.add_child(lv)
 	var tv := UI.vbox(14)
 	tv.add_child(UI.mono("Theme", 25))
 	tv.add_child(_theme_row())
@@ -84,7 +88,7 @@ func _theme_row() -> Control:
 			tile.add_child(lk)
 		col.add_child(tile)
 		col.add_child(UI.label(ThemeManager.PALETTES[key]["label"], 31, HORIZONTAL_ALIGNMENT_CENTER))
-		col.add_child(UI.mono("Active" if cur else ("Open" if open else "Rank %d" % RewardsData.theme_rank(key)), 22, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
+		col.add_child(UI.mono("Active" if cur else ("Open" if open else tr("Rank %d") % RewardsData.theme_rank(key)), 22, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
 		UI.ignore_mouse(col)
 		var k: String = key
 		b.pressed.connect(func() -> void:
@@ -93,6 +97,38 @@ func _theme_row() -> Control:
 			Nav.go("res://scenes/settings.tscn"))
 		row.add_child(b)
 	return row
+
+## Language chips; the screen rebuilds so every label picks up the new locale.
+func _language_row() -> Control:
+	var p: Dictionary = ThemeManager.palette
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 16)
+	for lang in Settings.LANGUAGES:
+		var code: String = lang[0]
+		var b := Button.new()
+		b.text = lang[1]
+		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED if code != "" else Node.AUTO_TRANSLATE_MODE_ALWAYS
+		b.custom_minimum_size = Vector2(0, 96)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 30)
+		if code == Settings.language:
+			var sb := ThemeManager.fill(ThemeManager.action_color(), 28, 0, false)
+			if ThemeManager.is_pop():
+				sb.set_border_width_all(5)
+				sb.border_color = p["line"]
+			for st in ["normal", "hover", "pressed", "hover_pressed"]:
+				b.add_theme_stylebox_override(st, sb)
+			for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+				b.add_theme_color_override(c, ThemeManager.action_ink())
+		b.pressed.connect(func() -> void:
+			Audio.play("click")
+			Settings.set_value("language", code)
+			Settings.apply_language()
+			Nav.go("res://scenes/settings.tscn"))
+		grid.add_child(b)
+	return grid
 
 func _help_row() -> Control:
 	var row := UI.hbox(32)
@@ -115,7 +151,7 @@ func _privacy_row() -> Control:
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(l)
-	var ver := UI.mono("v%s · offline" % ProjectSettings.get_setting("application/config/version", "1.1"), 24)
+	var ver := UI.mono(tr("v%s · offline") % ProjectSettings.get_setting("application/config/version", "1.1"), 24)
 	ver.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(ver)
 	return UI.card_button(row, func(): OS.shell_open(PRIVACY_URL))

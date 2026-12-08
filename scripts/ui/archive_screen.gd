@@ -37,7 +37,7 @@ func _fill() -> void:
 	var prev := UI.square_button("back", _shift.bind(-1), 110)
 	prev.disabled = Vector2i(year, month) <= FIRST_MONTH
 	nav.add_child(prev)
-	var t := UI.title_label("%s %d" % [MONTHS[month - 1], year], 56, HORIZONTAL_ALIGNMENT_CENTER)
+	var t := UI.title_label("%s %d" % [tr(MONTHS[month - 1]), year], 56, HORIZONTAL_ALIGNMENT_CENTER)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	nav.add_child(t)
@@ -52,7 +52,7 @@ func _fill() -> void:
 	card.add_child(cv)
 	var heads := GridContainer.new()
 	heads.columns = 7
-	for w in ["M", "T", "W", "T", "F", "S", "S"]:
+	for w in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]:
 		var l := UI.mono(w, 24, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		heads.add_child(l)
@@ -151,8 +151,8 @@ func _badge_card() -> Control:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(UI.mono("Monthly badge", 24, p["accent"]))
-	col.add_child(UI.title_label("%s badge" % MONTHS[month - 1], 46))
-	col.add_child(UI.dim("Earned" if n >= need else "Solve %d daily puzzles this month" % need, 32))
+	col.add_child(UI.title_label(tr("%s badge") % tr(MONTHS[month - 1]), 46))
+	col.add_child(UI.dim("Earned" if n >= need else tr("Solve %d daily puzzles this month") % need, 32))
 	row.add_child(col)
 	v.add_child(row)
 	var bar_row := UI.hbox(24)
@@ -168,7 +168,7 @@ func _badge_card() -> Control:
 		chips.add_theme_constant_override("v_separation", 14)
 		for m in earned:
 			var mi := int(String(m).substr(5, 2))
-			chips.add_child(UI.chip("%s %s" % [MONTHS[mi - 1].substr(0, 3), String(m).substr(0, 4)], p["text"], ThemeManager.action_color() if ThemeManager.is_pop() else Color(p["reward"], 0.2), p["line"]))
+			chips.add_child(UI.chip("%s %s" % [tr(MONTHS[mi - 1]).substr(0, 3), String(m).substr(0, 4)], p["text"], ThemeManager.action_color() if ThemeManager.is_pop() else Color(p["reward"], 0.2), p["line"]))
 		v.add_child(chips)
 	return card
 

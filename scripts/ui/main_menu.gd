@@ -44,7 +44,7 @@ func _ready() -> void:
 	var done: bool = Stats.data.daily_done(UI.today_key())
 	var d := Time.get_date_dict_from_system()
 	var months := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-	var sub := "Daily grid %s · %d %s" % ["solved" if done else "online", d["day"], months[d["month"] - 1]]
+	var sub := (tr("Daily grid solved · %d %s") if done else tr("Daily grid online · %d %s")) % [d["day"], tr(months[d["month"] - 1])]
 	title.add_child(UI.mono(sub, 28, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
 	content.add_child(title)
 
@@ -80,8 +80,8 @@ func _top_row() -> Control:
 	rank_box.add_child(Ring.make(84, float(pr["into"]) / float(pr["need"]), str(pr["rank"])))
 	var col := UI.vbox(0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_child(UI.mono("Rank %d" % pr["rank"], 24))
-	col.add_child(UI.label(RewardsData.title_for_rank(pr["rank"]), 36))
+	col.add_child(UI.mono(tr("Rank %d") % pr["rank"], 24))
+	col.add_child(UI.label(tr(RewardsData.title_for_rank(pr["rank"])), 36))
 	rank_box.add_child(col)
 	var rank_btn := UI.card_button(rank_box, func(): Nav.go("res://scenes/rewards.tscn"))
 	_pill_style(rank_btn)
@@ -132,8 +132,12 @@ func _resume_card() -> Control:
 	var frac := float(filled) / maxf(1.0, float(grid.size()))
 	var mode: String = saved.get("mode", "new")
 	var diff_name: String = Generator.NAMES.get(int(md.get("difficulty", 1)), "Medium")
-	var what := "Daily puzzle" if mode == "daily" else ("Cube " + diff_name.to_lower() if mode == "cube" else diff_name + " puzzle")
-	var lives := 3 - int(md.get("mistakes", 0))
+	var kinds := {"daily": "Daily puzzle", "weekly": "Weekly challenge", "cube": "Cube", "killer": "Killer", "diagonal": "Diagonal", "mini": "6 × 6", "new": "Classic"}
+	var what: String = tr(kinds.get(mode, "Classic"))
+	if mode != "daily" and mode != "weekly":
+		what += " · " + tr(diff_name)
+	var limit := int(md.get("max_mistakes", 3))
+	var lives := limit - int(md.get("mistakes", 0))
 	var p: Dictionary = ThemeManager.palette
 	var row := UI.hbox(38)
 	row.add_child(Ring.make(150, frac, "%d%%" % int(round(frac * 100.0))))
@@ -142,7 +146,8 @@ func _resume_card() -> Control:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(UI.mono("Resume", 28, p["accent"]))
 	col.add_child(UI.title_label(what, 52))
-	col.add_child(UI.dim("%s elapsed · %d %s left" % [UI.fmt_time(float(md.get("elapsed", 0.0))), lives, "life" if lives == 1 else "lives"], 33))
+	var el := UI.fmt_time(float(md.get("elapsed", 0.0)))
+	col.add_child(UI.dim(tr("%s elapsed · relaxed") % el if limit == 0 else (tr("%s elapsed · %d life left") if lives == 1 else tr("%s elapsed · %d lives left")) % [el, lives], 33))
 	row.add_child(col)
 	var go := PanelContainer.new()
 	go.add_theme_stylebox_override("panel", ThemeManager.fill(p["accent"], 38, 0))

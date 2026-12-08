@@ -1,0 +1,285 @@
+keys,es,pt,de,fr,it,id
+Classic,Clásico,Clássico,Klassisch,Classique,Classico,Klasik
+Cube,Cubo,Cubo,Würfel,Cube,Cubo,Kubus
+Killer,Killer,Killer,Killer,Killer,Killer,Killer
+Diagonal,Diagonal,Diagonal,Diagonal,Diagonale,Diagonale,Diagonal
+diagonal,diagonal,diagonal,Diagonale,diagonale,diagonale,diagonal
+Beat the par time to count toward the Speedster medal. Finish with no mistakes for +30 XP.,Supera el tiempo objetivo para sumar a la medalla Velocista. Termina sin errores para +30 XP.,Bata o tempo-alvo para contar para a medalha Velocista. Termine sem erros para +30 XP.,Schlage die Richtzeit für die Medaille Sprinter. Ohne Fehler gibt es +30 XP.,Battez le temps de référence pour la médaille Sprinteur. Sans erreur : +30 XP.,Batti il tempo di riferimento per la medaglia Velocista. Senza errori ottieni +30 XP.,Kalahkan waktu target untuk medali Kilat. Selesai tanpa salah dapat +30 XP.
+"Each layer is a 4 × 4 Sudoku, and every vertical pillar holds 1 to 4 once. Drag to orbit the cube.",Cada capa es un Sudoku 4 × 4 y cada pilar vertical tiene del 1 al 4 una vez. Arrastra para girar el cubo.,Cada camada é um Sudoku 4 × 4 e cada pilar vertical tem de 1 a 4 uma vez. Arraste para girar o cubo.,"Jede Ebene ist ein 4 × 4-Sudoku, und jede senkrechte Säule enthält 1 bis 4 genau einmal. Ziehen, um den Würfel zu drehen.",Chaque couche est un Sudoku 4 × 4 et chaque pilier vertical contient 1 à 4 une fois. Faites glisser pour tourner le cube.,Ogni strato è un Sudoku 4 × 4 e ogni pilastro verticale contiene da 1 a 4 una volta. Trascina per ruotare il cubo.,"Setiap lapisan adalah Sudoku 4 × 4, dan setiap pilar tegak berisi 1 sampai 4 sekali. Seret untuk memutar kubus."
+Digits in each dashed cage add up to its small sum and never repeat. Harder levels start with almost no digits.,Los dígitos de cada jaula suman su pequeño total y nunca se repiten. Los niveles difíciles empiezan casi sin dígitos.,Os dígitos de cada gaiola somam o pequeno total e nunca se repetem. Níveis difíceis começam quase sem dígitos.,Die Ziffern in jedem gestrichelten Käfig ergeben die kleine Summe und wiederholen sich nie. Schwere Stufen starten fast ohne Ziffern.,Les chiffres de chaque cage pointillée font sa petite somme et ne se répètent jamais. Les niveaux difficiles commencent presque vides.,Le cifre di ogni gabbia tratteggiata danno la sua piccola somma e non si ripetono. I livelli difficili partono quasi vuoti.,Angka di setiap sangkar putus-putus berjumlah sesuai angka kecilnya dan tidak berulang. Level sulit dimulai hampir tanpa angka.
+Classic rules plus both long diagonals hold 1 to 9 once. The tinted tiles mark the diagonals.,Reglas clásicas y además las dos diagonales largas tienen del 1 al 9 una vez. Las fichas teñidas marcan las diagonales.,Regras clássicas e as duas diagonais longas também têm de 1 a 9 uma vez. As peças coloridas marcam as diagonais.,"Klassische Regeln, und beide langen Diagonalen enthalten 1 bis 9 genau einmal. Getönte Felder zeigen die Diagonalen.","Règles classiques, et les deux grandes diagonales contiennent aussi 1 à 9 une fois. Les cases teintées marquent les diagonales.",Regole classiche e anche le due diagonali lunghe contengono da 1 a 9 una volta. Le tessere colorate indicano le diagonali.,Aturan klasik ditambah kedua diagonal panjang berisi 1 sampai 9 sekali. Petak berwarna menandai diagonal.
+A quick 6 × 6 grid with 2 × 3 boxes and the digits 1 to 6. Great for a short break.,Una cuadrícula rápida de 6 × 6 con cajas de 2 × 3 y los dígitos del 1 al 6. Ideal para un descanso.,Uma grade rápida 6 × 6 com caixas 2 × 3 e os dígitos de 1 a 6. Ótima para uma pausa curta.,Ein schnelles 6 × 6-Gitter mit 2 × 3-Blöcken und den Ziffern 1 bis 6. Ideal für eine kurze Pause.,Une grille rapide 6 × 6 avec des blocs 2 × 3 et les chiffres 1 à 6. Parfait pour une courte pause.,Una griglia veloce 6 × 6 con riquadri 2 × 3 e le cifre da 1 a 6. Ottima per una breve pausa.,Kisi 6 × 6 yang cepat dengan kotak 2 × 3 dan angka 1 sampai 6. Cocok untuk istirahat singkat.
+New game,Nueva partida,Novo jogo,Neues Spiel,Nouvelle partie,Nuova partita,Game baru
+Choose a puzzle,Elige un puzle,Escolha um quebra-cabeça,Rätsel wählen,Choisissez une grille,Scegli un puzzle,Pilih teka-teki
+3 lives · hints · undo · notes,3 vidas · pistas · deshacer · notas,3 vidas · dicas · desfazer · notas,3 Leben · Tipps · Rückgängig · Notizen,3 vies · indices · annuler · notes,3 vite · aiuti · annulla · note,3 nyawa · petunjuk · urung · catatan
+%d of 64 clues,%d de 64 pistas,%d de 64 pistas,%d von 64 Vorgaben,%d sur 64 indices,%d di 64 indizi,%d dari 64 petunjuk
+%d digits,%d dígitos,%d dígitos,%d Ziffern,%d chiffres,%d cifre,%d angka
+%d clues,%d pistas,%d pistas,%d Vorgaben,%d indices,%d indizi,%d petunjuk
+Best %s,Mejor %s,Melhor %s,Bestzeit %s,Record %s,Record %s,Terbaik %s
+No record yet,Sin récord aún,Ainda sem recorde,Noch kein Rekord,Pas encore de record,Nessun record,Belum ada rekor
++%d XP,+%d XP,+%d XP,+%d XP,+%d XP,+%d XP,+%d XP
+4 × 4 layers,Capas 4 × 4,Camadas 4 × 4,4 × 4-Ebenen,Couches 4 × 4,Strati 4 × 4,Lapisan 4 × 4
+Cages + sums,Jaulas + sumas,Gaiolas + somas,Käfige + Summen,Cages + sommes,Gabbie + somme,Sangkar + jumlah
++ 2 diagonals,+ 2 diagonales,+ 2 diagonais,+ 2 Diagonalen,+ 2 diagonales,+ 2 diagonali,+ 2 diagonal
+Quick game,Partida rápida,Jogo rápido,Schnelles Spiel,Partie rapide,Partita veloce,Game cepat
+Par %d min,Objetivo %d min,Meta %d min,Richtzeit %d Min,Réf. %d min,Rif. %d min,Target %d mnt
+Bonus,Bonus,Bônus,Bonus,Bonus,Bonus,Bonus
+Home,Inicio,Início,Start,Accueil,Home,Beranda
+Stats,Estadísticas,Estatísticas,Statistik,Stats,Statistiche,Statistik
+Rewards,Premios,Prêmios,Belohnungen,Récompenses,Premi,Hadiah
+Settings,Ajustes,Ajustes,Einstellungen,Réglages,Impostazioni,Pengaturan
+Progress,Progreso,Progresso,Fortschritt,Progression,Progressi,Kemajuan
+Signed in · progress backed up,Sesión iniciada · progreso guardado,Conectado · progresso salvo,Angemeldet · Fortschritt gesichert,Connecté · progression sauvegardée,Accesso eseguito · progressi salvati,Masuk · kemajuan dicadangkan
+Not signed in,Sin iniciar sesión,Não conectado,Nicht angemeldet,Non connecté,Accesso non eseguito,Belum masuk
+Achievements,Logros,Conquistas,Erfolge,Succès,Obiettivi,Pencapaian
+Leaderboards,Clasificaciones,Placares,Bestenlisten,Classements,Classifiche,Papan peringkat
+Sign in,Iniciar sesión,Entrar,Anmelden,Se connecter,Accedi,Masuk
+RANK,RANGO,NÍVEL,RANG,RANG,GRADO,PERINGKAT
+%d / %d XP to Rank %d,%d / %d XP para el rango %d,%d / %d XP para o nível %d,%d / %d XP bis Rang %d,%d / %d XP pour le rang %d,%d / %d XP per il grado %d,%d / %d XP ke peringkat %d
+All themes unlocked,Todos los temas desbloqueados,Todos os temas liberados,Alle Designs freigeschaltet,Tous les thèmes débloqués,Tutti i temi sbloccati,Semua tema terbuka
+Rank %d unlocks %s,El rango %d desbloquea %s,O nível %d libera %s,Rang %d schaltet %s frei,Le rang %d débloque %s,Il grado %d sblocca %s,Peringkat %d membuka %s
+Daily streak,Racha diaria,Sequência diária,Tagesserie,Série quotidienne,Serie giornaliera,Runtunan harian
+%d day,%d día,%d dia,%d Tag,%d jour,%d giorno,%d hari
+%d days,%d días,%d dias,%d Tage,%d jours,%d giorni,%d hari
+Su,Do,Do,So,Di,Do,Mg
+Mo,Lu,Se,Mo,Lu,Lu,Sn
+Tu,Ma,Te,Di,Ma,Ma,Sl
+We,Mi,Qu,Mi,Me,Me,Rb
+Th,Ju,Qi,Do,Je,Gi,Km
+Fr,Vi,Sx,Fr,Ve,Ve,Jm
+Sa,Sá,Sá,Sa,Sa,Sa,Sb
+"Finish today's puzzle for +50 XP. Reach 3, 7 and 30 days for Warm Streak medals.","Termina el puzle de hoy para +50 XP. Llega a 3, 7 y 30 días para las medallas de Racha.","Termine o desafio de hoje para +50 XP. Alcance 3, 7 e 30 dias para as medalhas de Sequência.","Löse das heutige Rätsel für +50 XP. Erreiche 3, 7 und 30 Tage für Serien-Medaillen.","Terminez la grille du jour pour +50 XP. Atteignez 3, 7 et 30 jours pour les médailles de Série.","Completa il puzzle di oggi per +50 XP. Raggiungi 3, 7 e 30 giorni per le medaglie Serie.","Selesaikan teka-teki hari ini untuk +50 XP. Capai 3, 7, dan 30 hari untuk medali Runtunan."
+Medals,Medallas,Medalhas,Medaillen,Médailles,Medaglie,Medali
+%d of %d earned,%d de %d ganadas,%d de %d conquistadas,%d von %d erhalten,%d sur %d obtenues,%d di %d ottenute,%d dari %d diraih
+Gold · %d,Oro · %d,Ouro · %d,Gold · %d,Or · %d,Oro · %d,Emas · %d
+Theme unlocks,Temas desbloqueables,Temas a liberar,Design-Freischaltungen,Thèmes à débloquer,Temi da sbloccare,Tema yang bisa dibuka
+In use,En uso,Em uso,Aktiv,Utilisé,In uso,Dipakai
+Open,Libre,Liberado,Offen,Ouvert,Aperto,Terbuka
+Rank %d,Rango %d,Nível %d,Rang %d,Rang %d,Grado %d,Peringkat %d
+How to play,Cómo jugar,Como jogar,Spielanleitung,Comment jouer,Come si gioca,Cara bermain
+Fill the grid,Llena la cuadrícula,Preencha a grade,Fülle das Gitter,Remplissez la grille,Riempi la griglia,Isi kisi
+"Every row, column and 3 × 3 box must hold the digits 1 to 9 exactly once.","Cada fila, columna y caja de 3 × 3 debe tener los dígitos del 1 al 9 una sola vez.","Cada linha, coluna e caixa 3 × 3 deve ter os dígitos de 1 a 9 exatamente uma vez.","Jede Zeile, Spalte und jeder 3 × 3-Block enthält die Ziffern 1 bis 9 genau einmal.","Chaque ligne, colonne et bloc 3 × 3 doit contenir les chiffres 1 à 9 une seule fois.","Ogni riga, colonna e riquadro 3 × 3 deve contenere le cifre da 1 a 9 una sola volta.","Setiap baris, kolom, dan kotak 3 × 3 harus berisi angka 1 sampai 9 tepat sekali."
+box,caja,caixa,Block,bloc,riquadro,kotak
+"Tap a tile, then a number",Toca una ficha y luego un número,Toque uma peça e depois um número,"Tippe ein Feld, dann eine Zahl","Touchez une case, puis un chiffre","Tocca una tessera, poi un numero","Ketuk petak, lalu angka"
+"Pick a cell on the board, then a digit below. Drag the board to tilt it, pinch to zoom.",Elige una celda del tablero y luego un dígito abajo. Arrastra para inclinar el tablero y pellizca para hacer zoom.,Escolha uma célula no tabuleiro e depois um dígito abaixo. Arraste para inclinar e use pinça para zoom.,"Wähle ein Feld auf dem Brett, dann unten eine Ziffer. Ziehen kippt das Brett, zwei Finger zoomen.","Choisissez une case puis un chiffre en dessous. Faites glisser pour incliner le plateau, pincez pour zoomer.","Scegli una cella sulla griglia, poi una cifra sotto. Trascina per inclinare, pizzica per lo zoom.","Pilih sel di papan, lalu angka di bawah. Seret untuk memiringkan papan, cubit untuk zoom."
+Notes and Auto,Notas y Auto,Notas e Auto,Notizen und Auto,Notes et Auto,Note e Auto,Catatan dan Otomatis
+Notes pencils in small candidates. Auto fills every possible candidate at once. Placing a digit clears it from nearby notes.,Notas anota candidatos pequeños. Auto rellena todos los candidatos posibles a la vez. Al colocar un dígito se borra de las notas cercanas.,Notas marca candidatos pequenos. Auto preenche todos os candidatos possíveis de uma vez. Colocar um dígito o apaga das notas próximas.,Notizen trägt kleine Kandidaten ein. Auto füllt alle möglichen Kandidaten auf einmal. Eine gesetzte Ziffer verschwindet aus den Notizen daneben.,Notes inscrit de petits candidats. Auto remplit tous les candidats possibles d'un coup. Placer un chiffre l'efface des notes voisines.,Note segna piccoli candidati. Auto inserisce tutti i candidati possibili in un colpo. Inserire una cifra la toglie dalle note vicine.,Catatan menulis kandidat kecil. Otomatis mengisi semua kandidat sekaligus. Memasang angka menghapusnya dari catatan di sekitarnya.
+Lock a digit,Fija un dígito,Fixe um dígito,Ziffer fixieren,Verrouillez un chiffre,Blocca una cifra,Kunci angka
+"Long-press a number to lock it, then tap cells to fill that digit fast. Long-press again to unlock.",Mantén pulsado un número para fijarlo y toca celdas para rellenarlo rápido. Vuelve a mantener pulsado para soltarlo.,Pressione e segure um número para fixá-lo e toque nas células para preencher rápido. Segure de novo para soltar.,"Halte eine Zahl gedrückt, um sie zu fixieren, und tippe dann Felder an. Erneut gedrückt halten zum Lösen.","Appui long sur un chiffre pour le verrouiller, puis touchez les cases pour le placer vite. Appui long à nouveau pour déverrouiller.","Tieni premuto un numero per bloccarlo, poi tocca le celle per inserirlo veloce. Tieni premuto di nuovo per sbloccare.","Tekan lama angka untuk menguncinya, lalu ketuk sel untuk mengisi cepat. Tekan lama lagi untuk membuka."
+Hints and lives,Pistas y vidas,Dicas e vidas,Tipps und Leben,Indices et vies,Aiuti e vite,Petunjuk dan nyawa
+A hint explains why a digit fits. Three wrong digits end the game. Turn the mistake limit off in Settings for relaxed play.,Una pista explica por qué encaja un dígito. Tres errores terminan la partida. Desactiva el límite de errores en Ajustes para jugar tranquilo.,Uma dica explica por que um dígito cabe. Três erros encerram o jogo. Desligue o limite de erros em Ajustes para jogar com calma.,"Ein Tipp erklärt, warum eine Ziffer passt. Drei falsche Ziffern beenden das Spiel. Schalte das Fehlerlimit in den Einstellungen aus für entspanntes Spielen.",Un indice explique pourquoi un chiffre convient. Trois erreurs terminent la partie. Désactivez la limite d'erreurs dans Réglages pour jouer tranquille.,Un aiuto spiega perché una cifra va bene. Tre errori chiudono la partita. Disattiva il limite di errori nelle Impostazioni per giocare rilassato.,Petunjuk menjelaskan mengapa angka cocok. Tiga kesalahan mengakhiri permainan. Matikan batas kesalahan di Pengaturan untuk bermain santai.
+Four layers,Cuatro capas,Quatro camadas,Vier Ebenen,Quatre couches,Quattro strati,Empat lapisan
+"The cube has 4 layers. Each layer is a 4 × 4 Sudoku: every row, column and 2 × 2 box holds 1 to 4 once.","El cubo tiene 4 capas. Cada capa es un Sudoku 4 × 4: cada fila, columna y caja de 2 × 2 tiene del 1 al 4 una vez.","O cubo tem 4 camadas. Cada camada é um Sudoku 4 × 4: cada linha, coluna e caixa 2 × 2 tem de 1 a 4 uma vez.","Der Würfel hat 4 Ebenen. Jede ist ein 4 × 4-Sudoku: jede Zeile, Spalte und jeder 2 × 2-Block enthält 1 bis 4 einmal.","Le cube a 4 couches. Chacune est un Sudoku 4 × 4 : chaque ligne, colonne et bloc 2 × 2 contient 1 à 4 une fois.","Il cubo ha 4 strati. Ognuno è un Sudoku 4 × 4: ogni riga, colonna e riquadro 2 × 2 contiene da 1 a 4 una volta.","Kubus punya 4 lapisan. Setiap lapisan adalah Sudoku 4 × 4: setiap baris, kolom, dan kotak 2 × 2 berisi 1 sampai 4 sekali."
+Pillars,Pilares,Pilares,Säulen,Piliers,Pilastri,Pilar
+Each vertical pillar of 4 tiles through the layers also holds 1 to 4 once.,Cada pilar vertical de 4 fichas a través de las capas también tiene del 1 al 4 una vez.,Cada pilar vertical de 4 peças através das camadas também tem de 1 a 4 uma vez.,Jede senkrechte Säule aus 4 Feldern durch die Ebenen enthält ebenfalls 1 bis 4 einmal.,Chaque pilier vertical de 4 cases à travers les couches contient aussi 1 à 4 une fois.,Ogni pilastro verticale di 4 tessere attraverso gli strati contiene anch'esso da 1 a 4 una volta.,Setiap pilar tegak berisi 4 petak menembus lapisan juga berisi 1 sampai 4 sekali.
+pillar,pilar,pilar,Säule,pilier,pilastro,pilar
+Turn the cube,Gira el cubo,Gire o cubo,Würfel drehen,Tournez le cube,Ruota il cubo,Putar kubus
+"Drag to orbit the cube and tap any tile to select it. Notes, Auto and hints work just like Classic.","Arrastra para girar el cubo y toca una ficha para elegirla. Notas, Auto y pistas funcionan como en Clásico.","Arraste para girar o cubo e toque numa peça para escolhê-la. Notas, Auto e dicas funcionam como no Clássico.","Ziehen dreht den Würfel, Tippen wählt ein Feld. Notizen, Auto und Tipps funktionieren wie im klassischen Modus.","Faites glisser pour tourner le cube et touchez une case pour la choisir. Notes, Auto et indices marchent comme en Classique.","Trascina per ruotare il cubo e tocca una tessera per sceglierla. Note, Auto e aiuti funzionano come nel Classico.","Seret untuk memutar kubus dan ketuk petak untuk memilihnya. Catatan, Otomatis, dan petunjuk bekerja seperti Klasik."
+Cages,Jaulas,Gaiolas,Käfige,Cages,Gabbie,Sangkar
+Dashed cages group cells. The small number is the sum of the digits inside the cage.,Las jaulas punteadas agrupan celdas. El número pequeño es la suma de los dígitos de la jaula.,As gaiolas tracejadas agrupam células. O número pequeno é a soma dos dígitos dentro da gaiola.,Gestrichelte Käfige fassen Felder zusammen. Die kleine Zahl ist die Summe der Ziffern im Käfig.,Les cages pointillées regroupent des cases. Le petit nombre est la somme des chiffres de la cage.,Le gabbie tratteggiate raggruppano celle. Il numero piccolo è la somma delle cifre nella gabbia.,Sangkar putus-putus mengelompokkan sel. Angka kecil adalah jumlah angka di dalam sangkar.
+No repeats,Sin repeticiones,Sem repetições,Keine Wiederholung,Pas de répétition,Nessuna ripetizione,Tanpa pengulangan
+"A digit cannot repeat inside a cage, and the usual row, column and box rules still apply.","Un dígito no puede repetirse en una jaula y siguen valiendo las reglas de fila, columna y caja.","Um dígito não pode se repetir numa gaiola e as regras de linha, coluna e caixa continuam valendo.","Eine Ziffer darf sich in einem Käfig nicht wiederholen; die Regeln für Zeile, Spalte und Block gelten weiter.","Un chiffre ne peut pas se répéter dans une cage, et les règles de ligne, colonne et bloc s'appliquent toujours.","Una cifra non può ripetersi in una gabbia e valgono sempre le regole di riga, colonna e riquadro.","Angka tidak boleh berulang dalam sangkar, dan aturan baris, kolom, dan kotak tetap berlaku."
+Start small,Empieza por lo pequeño,Comece pelo pequeno,Klein anfangen,Commencez petit,Inizia dal piccolo,Mulai dari yang kecil
+Cages of two cells with a very small or large sum have few options. 3 in two cells must be 1 and 2.,Las jaulas de dos celdas con suma muy baja o alta tienen pocas opciones. 3 en dos celdas debe ser 1 y 2.,Gaiolas de duas células com soma muito baixa ou alta têm poucas opções. 3 em duas células só pode ser 1 e 2.,Käfige aus zwei Feldern mit sehr kleiner oder großer Summe haben wenige Möglichkeiten. 3 in zwei Feldern ist immer 1 und 2.,"Les cages de deux cases avec une somme très petite ou grande ont peu d'options. 3 sur deux cases, c'est forcément 1 et 2.",Le gabbie di due celle con somma molto piccola o grande hanno poche opzioni. 3 in due celle è per forza 1 e 2.,Sangkar dua sel dengan jumlah sangat kecil atau besar punya sedikit pilihan. 3 di dua sel pasti 1 dan 2.
+Two diagonals,Dos diagonales,Duas diagonais,Zwei Diagonalen,Deux diagonales,Due diagonali,Dua diagonal
+"Classic rules, plus both long diagonals must also hold 1 to 9 once. Diagonal cells are tinted.",Reglas clásicas y además las dos diagonales largas deben tener del 1 al 9 una vez. Las celdas diagonales están teñidas.,Regras clássicas e as duas diagonais longas também devem ter de 1 a 9 uma vez. As células diagonais são coloridas.,"Klassische Regeln, dazu müssen beide langen Diagonalen 1 bis 9 einmal enthalten. Diagonalfelder sind getönt.","Règles classiques, et les deux grandes diagonales doivent aussi contenir 1 à 9 une fois. Les cases diagonales sont teintées.","Regole classiche, e anche le due diagonali lunghe devono contenere da 1 a 9 una volta. Le celle diagonali sono colorate.","Aturan klasik, dan kedua diagonal panjang juga harus berisi 1 sampai 9 sekali. Sel diagonal diberi warna."
+Six by six,Seis por seis,Seis por seis,Sechs mal sechs,Six par six,Sei per sei,Enam kali enam
+"A smaller grid for a quick game: every row, column and 2 × 3 box holds 1 to 6 once.","Una cuadrícula más pequeña para una partida rápida: cada fila, columna y caja de 2 × 3 tiene del 1 al 6 una vez.","Uma grade menor para um jogo rápido: cada linha, coluna e caixa 2 × 3 tem de 1 a 6 uma vez.","Ein kleineres Gitter für ein schnelles Spiel: jede Zeile, Spalte und jeder 2 × 3-Block enthält 1 bis 6 einmal.","Une grille plus petite pour une partie rapide : chaque ligne, colonne et bloc 2 × 3 contient 1 à 6 une fois.","Una griglia più piccola per una partita veloce: ogni riga, colonna e riquadro 2 × 3 contiene da 1 a 6 una volta.","Kisi lebih kecil untuk game cepat: setiap baris, kolom, dan kotak 2 × 3 berisi 1 sampai 6 sekali."
+Step %d of %d,Paso %d de %d,Passo %d de %d,Schritt %d von %d,Étape %d sur %d,Passo %d di %d,Langkah %d dari %d
+Back,Atrás,Voltar,Zurück,Retour,Indietro,Kembali
+Got it,Entendido,Entendi,Verstanden,Compris,Capito,Mengerti
+Next,Siguiente,Próximo,Weiter,Suivant,Avanti,Lanjut
+Relaxed,Relajado,Tranquilo,Entspannt,Détente,Rilassato,Santai
+Undo,Deshacer,Desfazer,Zurück,Annuler,Annulla,Urung
+Redo,Rehacer,Refazer,Wieder,Rétablir,Ripeti,Ulang
+Erase,Borrar,Apagar,Löschen,Effacer,Cancella,Hapus
+Notes,Notas,Notas,Notizen,Notes,Note,Catatan
+Auto,Auto,Auto,Auto,Auto,Auto,Otomatis
+Hint,Pista,Dica,Tipp,Indice,Aiuto,Petunjuk
+Paused,En pausa,Pausado,Pausiert,En pause,In pausa,Dijeda
+Grid on hold,Cuadrícula en espera,Grade em espera,Gitter pausiert,Grille en attente,Griglia in attesa,Kisi ditahan
+The board stays hidden until you resume.,El tablero queda oculto hasta que continúes.,O tabuleiro fica oculto até você continuar.,"Das Brett bleibt verborgen, bis du weiterspielst.",Le plateau reste caché jusqu'à la reprise.,La griglia resta nascosta finché non riprendi.,Papan tersembunyi sampai kamu lanjut.
+Sound effects,Efectos de sonido,Efeitos sonoros,Soundeffekte,Effets sonores,Effetti sonori,Efek suara
+Vibration,Vibración,Vibração,Vibration,Vibration,Vibrazione,Getar
+Resume,Continuar,Continuar,Weiter,Reprendre,Riprendi,Lanjutkan
+Restart,Reiniciar,Reiniciar,Neu starten,Recommencer,Ricomincia,Ulangi
+Main menu,Menú principal,Menu principal,Hauptmenü,Menu principal,Menu principale,Menu utama
+Progress is saved automatically,El progreso se guarda automáticamente,O progresso é salvo automaticamente,Fortschritt wird automatisch gespeichert,La progression est enregistrée automatiquement,I progressi si salvano automaticamente,Kemajuan disimpan otomatis
+Time,Tiempo,Tempo,Zeit,Temps,Tempo,Waktu
+Lives,Vidas,Vidas,Leben,Vies,Vite,Nyawa
+Mistakes,Errores,Erros,Fehler,Erreurs,Errori,Kesalahan
+Filled,Lleno,Preenchido,Gefüllt,Rempli,Riempito,Terisi
+Daily,Diario,Diário,Täglich,Quotidien,Giornaliero,Harian
+Archive,Archivo,Arquivo,Archiv,Archives,Archivio,Arsip
+Weekly,Semanal,Semanal,Wöchentlich,Hebdo,Settimanale,Mingguan
+locked,fijado,fixo,fixiert,verrouillé,bloccato,terkunci
+done,listo,feito,fertig,fini,fatto,selesai
+%d%% FILLED,%d%% LLENO,%d%% PREENCHIDO,%d%% GEFÜLLT,%d%% REMPLI,%d%% RIEMPITO,%d%% TERISI
+Weekly challenge,Reto semanal,Desafio semanal,Wochenaufgabe,Défi hebdo,Sfida settimanale,Tantangan mingguan
+Grid solved,Cuadrícula resuelta,Grade resolvida,Gitter gelöst,Grille résolue,Griglia risolta,Kisi terpecahkan
+Clean solve,Sin errores,Sem erros,Fehlerfrei,Sans faute,Senza errori,Tanpa salah
+Solved,Resuelto,Resolvido,Gelöst,Résolu,Risolto,Terpecahkan
+%s · %d mistake,%s · %d error,%s · %d erro,%s · %d Fehler,%s · %d erreur,%s · %d errore,%s · %d kesalahan
+%s · %d mistakes,%s · %d errores,%s · %d erros,%s · %d Fehler,%s · %d erreurs,%s · %d errori,%s · %d kesalahan
+ · par %d min, · objetivo %d min, · meta %d min, · Richtzeit %d Min, · réf. %d min, · rif. %d min, · target %d mnt
+New best time,Nuevo mejor tiempo,Novo melhor tempo,Neue Bestzeit,Nouveau record,Nuovo record,Waktu terbaik baru
+Daily streak · %d days,Racha diaria · %d días,Sequência diária · %d dias,Tagesserie · %d Tage,Série quotidienne · %d jours,Serie giornaliera · %d giorni,Runtunan harian · %d hari
+XP earned,XP ganada,XP ganho,XP erhalten,XP gagnée,XP ottenuti,XP didapat
+Unlocked: %s theme,Desbloqueado: tema %s,Liberado: tema %s,Freigeschaltet: Design %s,Débloqué : thème %s,Sbloccato: tema %s,Terbuka: tema %s
+Next puzzle,Siguiente puzle,Próximo desafio,Nächstes Rätsel,Grille suivante,Prossimo puzzle,Teka-teki berikutnya
+View rewards,Ver premios,Ver prêmios,Belohnungen ansehen,Voir les récompenses,Vedi premi,Lihat hadiah
+Rank %d · %s,Rango %d · %s,Nível %d · %s,Rang %d · %s,Rang %d · %s,Grado %d · %s,Peringkat %d · %s
+Rank up · now Rank %d,Subes de rango · ahora rango %d,Subiu de nível · agora nível %d,Aufgestiegen · jetzt Rang %d,Nouveau rang · rang %d,Salito di grado · ora grado %d,Naik peringkat · kini peringkat %d
+%d XP to Rank %d · %s,%d XP para el rango %d · %s,%d XP para o nível %d · %s,%d XP bis Rang %d · %s,%d XP pour le rang %d · %s,%d XP per il grado %d · %s,%d XP ke peringkat %d · %s
+New medal,Nueva medalla,Nova medalha,Neue Medaille,Nouvelle médaille,Nuova medaglia,Medali baru
+Top tier reached,Nivel máximo,Nível máximo,Höchste Stufe,Niveau maximal,Livello massimo,Tingkat tertinggi
+%s at %d,%s con %d,%s com %d,%s bei %d,%s à %d,%s a %d,%s di %d
+%s · %d so far · %s,%s · %d hasta ahora · %s,%s · %d até agora · %s,%s · bisher %d · %s,%s · %d pour l'instant · %s,%s · %d finora · %s,%s · %d sejauh ini · %s
+Signal lost,Señal perdida,Sinal perdido,Signal verloren,Signal perdu,Segnale perso,Sinyal hilang
+Out of lives,Sin vidas,Sem vidas,Keine Leben mehr,Plus de vies,Vite finite,Nyawa habis
+Three wrong digits end the run. Your grid is still here if you want another go.,Tres errores terminan la partida. Tu cuadrícula sigue aquí si quieres otro intento.,Três erros encerram a partida. Sua grade continua aqui se quiser tentar de novo.,"Drei falsche Ziffern beenden die Runde. Dein Gitter ist noch da, wenn du es nochmal versuchen willst.",Trois erreurs terminent la partie. Votre grille est toujours là si vous voulez réessayer.,Tre errori chiudono la partita. La tua griglia è ancora qui se vuoi riprovare.,Tiga kesalahan mengakhiri permainan. Kisimu masih di sini jika ingin mencoba lagi.
+Good try XP,XP por intentarlo,XP pela tentativa,XP fürs Versuchen,XP d'effort,XP per il tentativo,XP usaha
+Tip: switch on Notes and pencil in candidates before you commit a digit. Notes never cost a life.,Consejo: activa Notas y anota candidatos antes de poner un dígito. Las notas nunca cuestan vidas.,Dica: ative Notas e marque candidatos antes de colocar um dígito. Notas nunca custam vidas.,"Tipp: Schalte Notizen ein und trage Kandidaten ein, bevor du eine Ziffer setzt. Notizen kosten nie ein Leben.",Astuce : activez Notes et inscrivez les candidats avant de placer un chiffre. Les notes ne coûtent jamais de vie.,Consiglio: attiva Note e segna i candidati prima di inserire una cifra. Le note non costano mai vite.,Tips: nyalakan Catatan dan tulis kandidat sebelum memasang angka. Catatan tidak pernah mengurangi nyawa.
+Try this grid again,Reintentar esta cuadrícula,Tentar esta grade de novo,Dieses Gitter nochmal,Rejouer cette grille,Riprova questa griglia,Coba kisi ini lagi
+Tap cells to fill %d · long-press to unlock,Toca celdas para poner %d · mantén pulsado para soltar,Toque células para pôr %d · segure para soltar,Tippe Felder für %d · lange drücken zum Lösen,Touchez des cases pour placer %d · appui long pour libérer,Tocca le celle per inserire %d · tieni premuto per sbloccare,Ketuk sel untuk mengisi %d · tekan lama untuk membuka
+Digit unlocked,Dígito liberado,Dígito solto,Ziffer gelöst,Chiffre libéré,Cifra sbloccata,Angka dibuka
+Notes filled in %d cells,Notas en %d celdas,Notas em %d células,Notizen in %d Feldern,Notes dans %d cases,Note in %d celle,Catatan di %d sel
+"row, column, box or pillar","fila, columna, caja o pilar","linha, coluna, caixa ou pilar","Zeile, Spalte, Block oder Säule","ligne, colonne, bloc ou pilier","riga, colonna, riquadro o pilastro","baris, kolom, kotak, atau pilar"
+"row, column, box or diagonal","fila, columna, caja o diagonal","linha, coluna, caixa ou diagonal","Zeile, Spalte, Block oder Diagonale","ligne, colonne, bloc ou diagonale","riga, colonna, riquadro o diagonale","baris, kolom, kotak, atau diagonal"
+"row, column, box or cage","fila, columna, caja o jaula","linha, coluna, caixa ou gaiola","Zeile, Spalte, Block oder Käfig","ligne, colonne, bloc ou cage","riga, colonna, riquadro o gabbia","baris, kolom, kotak, atau sangkar"
+"row, column or box","fila, columna o caja","linha, coluna ou caixa","Zeile, Spalte oder Block","ligne, colonne ou bloc","riga, colonna o riquadro","baris, kolom, atau kotak"
+Only %d fits here: every other digit is already in this cell's %s.,Solo cabe %d aquí: los demás dígitos ya están en la %s de esta celda.,Só o %d cabe aqui: todos os outros dígitos já estão na %s desta célula.,Hier passt nur %d: alle anderen Ziffern stehen schon in %s dieses Feldes.,Seul %d va ici : tous les autres chiffres sont déjà dans la %s de cette case.,Qui va solo il %d: tutte le altre cifre sono già nella %s di questa cella.,Hanya %d yang cocok: semua angka lain sudah ada di %s sel ini.
+%d has nowhere else to go in this %s.,El %d no tiene otro sitio en esta %s.,O %d não tem outro lugar nesta %s.,%d hat in diesem Bereich (%s) keinen anderen Platz.,Le %d n'a pas d'autre place dans cette %s.,Il %d non ha altro posto in questa %s.,%d tidak punya tempat lain di %s ini.
+"No simple step here, so the hint reveals the answer: %d.","No hay un paso sencillo, así que la pista muestra la respuesta: %d.","Não há passo simples aqui, então a dica mostra a resposta: %d.","Hier gibt es keinen einfachen Schritt, also verrät der Tipp die Lösung: %d.","Pas d'étape simple ici, l'indice révèle donc la réponse : %d.","Nessun passo semplice qui, quindi l'aiuto rivela la risposta: %d.","Tidak ada langkah mudah, jadi petunjuk menunjukkan jawabannya: %d."
+row,fila,linha,Zeile,ligne,riga,baris
+column,columna,coluna,Spalte,colonne,colonna,kolom
+cage,jaula,gaiola,Käfig,cage,gabbia,sangkar
+group,grupo,grupo,Gruppe,groupe,gruppo,grup
+System,Sistema,Sistema,System,Système,Sistema,Sistem
+Sound and feel,Sonido y tacto,Som e toque,Klang und Gefühl,Son et sensations,Suono e tatto,Suara dan getar
+Music,Música,Música,Musik,Musique,Musica,Musik
+Play,Juego,Jogo,Spiel,Jeu,Gioco,Main
+Mistake limit (3 lives),Límite de errores (3 vidas),Limite de erros (3 vidas),Fehlerlimit (3 Leben),Limite d'erreurs (3 vies),Limite errori (3 vite),Batas kesalahan (3 nyawa)
+Left-handed layout,Diseño para zurdos,Layout para canhotos,Linkshänder-Layout,Disposition gaucher,Layout per mancini,Tata letak kidal
+Large text,Texto grande,Texto grande,Große Schrift,Grand texte,Testo grande,Teks besar
+Language,Idioma,Idioma,Sprache,Langue,Lingua,Bahasa
+Device,Dispositivo,Dispositivo,Gerät,Appareil,Dispositivo,Perangkat
+Board,Tablero,Tabuleiro,Brett,Plateau,Griglia,Papan
+"Highlight row, column, box","Resaltar fila, columna, caja","Destacar linha, coluna, caixa","Zeile, Spalte, Block hervorheben","Surligner ligne, colonne, bloc","Evidenzia riga, colonna, riquadro","Sorot baris, kolom, kotak"
+Highlight same numbers,Resaltar números iguales,Destacar números iguais,Gleiche Zahlen hervorheben,Surligner les chiffres identiques,Evidenzia numeri uguali,Sorot angka yang sama
+High quality 3D,3D de alta calidad,3D de alta qualidade,Hochwertiges 3D,3D haute qualité,3D alta qualità,3D kualitas tinggi
+Theme,Tema,Tema,Design,Thème,Tema,Tema
+Active,Activo,Ativo,Aktiv,Actif,Attivo,Aktif
+Privacy policy,Política de privacidad,Política de privacidade,Datenschutzerklärung,Politique de confidentialité,Informativa privacy,Kebijakan privasi
+v%s · offline,v%s · sin conexión,v%s · offline,v%s · offline,v%s · hors ligne,v%s · offline,v%s · offline
+Logic in every dimension,Lógica en cada dimensión,Lógica em todas as dimensões,Logik in jeder Dimension,La logique dans chaque dimension,Logica in ogni dimensione,Logika di setiap dimensi
+Building grid,Creando cuadrícula,Montando a grade,Gitter wird gebaut,Création de la grille,Creazione griglia,Menyusun kisi
+Tap to skip · Offline,Toca para saltar · Sin conexión,Toque para pular · Offline,Tippen zum Überspringen · Offline,Touchez pour passer · Hors ligne,Tocca per saltare · Offline,Ketuk untuk lewati · Offline
+January,Enero,Janeiro,Januar,Janvier,Gennaio,Januari
+February,Febrero,Fevereiro,Februar,Février,Febbraio,Februari
+March,Marzo,Março,März,Mars,Marzo,Maret
+April,Abril,Abril,April,Avril,Aprile,April
+May,Mayo,Maio,Mai,Mai,Maggio,Mei
+June,Junio,Junho,Juni,Juin,Giugno,Juni
+July,Julio,Julho,Juli,Juillet,Luglio,Juli
+August,Agosto,Agosto,August,Août,Agosto,Agustus
+September,Septiembre,Setembro,September,Septembre,Settembre,September
+October,Octubre,Outubro,Oktober,Octobre,Ottobre,Oktober
+November,Noviembre,Novembro,November,Novembre,Novembre,November
+December,Diciembre,Dezembro,Dezember,Décembre,Dicembre,Desember
+Jan,Ene,Jan,Jan,Janv,Gen,Jan
+Feb,Feb,Fev,Feb,Févr,Feb,Feb
+Mar,Mar,Mar,Mär,Mars,Mar,Mar
+Apr,Abr,Abr,Apr,Avr,Apr,Apr
+Jun,Jun,Jun,Jun,Juin,Giu,Jun
+Jul,Jul,Jul,Jul,Juil,Lug,Jul
+Aug,Ago,Ago,Aug,Août,Ago,Agu
+Sep,Sep,Set,Sep,Sept,Set,Sep
+Oct,Oct,Out,Okt,Oct,Ott,Okt
+Nov,Nov,Nov,Nov,Nov,Nov,Nov
+Dec,Dic,Dez,Dez,Déc,Dic,Des
+Daily archive,Archivo diario,Arquivo diário,Tagesarchiv,Archives quotidiennes,Archivio giornaliero,Arsip harian
+Calendar,Calendario,Calendário,Kalender,Calendrier,Calendario,Kalender
+Mon,Lun,Seg,Mo,Lun,Lun,Sen
+Tue,Mar,Ter,Di,Mar,Mar,Sel
+Wed,Mié,Qua,Mi,Mer,Mer,Rab
+Thu,Jue,Qui,Do,Jeu,Gio,Kam
+Fri,Vie,Sex,Fr,Ven,Ven,Jum
+Sat,Sáb,Sáb,Sa,Sam,Sab,Sab
+Sun,Dom,Dom,So,Dim,Dom,Min
+Today,Hoy,Hoje,Heute,Aujourd'hui,Oggi,Hari ini
+Monthly badge,Insignia mensual,Insígnia mensal,Monatsabzeichen,Badge du mois,Badge mensile,Lencana bulanan
+%s badge,Insignia de %s,Insígnia de %s,Abzeichen %s,Badge de %s,Badge di %s,Lencana %s
+Earned,Conseguida,Conquistada,Erhalten,Obtenu,Ottenuto,Diraih
+Solve %d daily puzzles this month,Resuelve %d puzles diarios este mes,Resolva %d desafios diários este mês,Löse diesen Monat %d Tagesrätsel,Résolvez %d grilles du jour ce mois-ci,Risolvi %d puzzle giornalieri questo mese,Selesaikan %d teka-teki harian bulan ini
+Daily grid solved · %d %s,Cuadrícula del día resuelta · %d %s,Grade do dia resolvida · %d %s,Tagesgitter gelöst · %d. %s,Grille du jour résolue · %d %s,Griglia del giorno risolta · %d %s,Kisi harian selesai · %d %s
+Daily grid online · %d %s,Cuadrícula del día lista · %d %s,Grade do dia pronta · %d %s,Tagesgitter bereit · %d. %s,Grille du jour prête · %d %s,Griglia del giorno pronta · %d %s,Kisi harian siap · %d %s
+Easy to Extreme,De Fácil a Extremo,Do Fácil ao Extremo,Leicht bis Extrem,De Facile à Extrême,Da Facile a Estremo,Mudah sampai Ekstrem
+Daily puzzle,Puzle diario,Desafio diário,Tagesrätsel,Grille du jour,Puzzle del giorno,Teka-teki harian
+Solved today,Resuelto hoy,Resolvido hoje,Heute gelöst,Résolu aujourd'hui,Risolto oggi,Selesai hari ini
+Not solved yet,Aún sin resolver,Ainda não resolvido,Noch nicht gelöst,Pas encore résolu,Non ancora risolto,Belum selesai
+Expert · solved,Experto · resuelto,Especialista · resolvido,Experte · gelöst,Expert · résolu,Esperto · risolto,Ahli · selesai
+Expert challenge,Reto experto,Desafio especialista,Experten-Aufgabe,Défi expert,Sfida esperto,Tantangan ahli
+Play past dailies,Juega días anteriores,Jogue dias anteriores,Frühere Tagesrätsel,Jouez les jours passés,Gioca i giorni passati,Main hari sebelumnya
+Quit,Salir,Sair,Beenden,Quitter,Esci,Keluar
+%s elapsed · relaxed,%s jugado · relajado,%s jogado · tranquilo,%s gespielt · entspannt,%s écoulé · détente,%s trascorso · rilassato,%s berlalu · santai
+%s elapsed · %d life left,%s jugado · queda %d vida,%s jogado · resta %d vida,%s gespielt · %d Leben übrig,%s écoulé · %d vie restante,%s trascorso · %d vita rimasta,%s berlalu · sisa %d nyawa
+%s elapsed · %d lives left,%s jugado · quedan %d vidas,%s jogado · restam %d vidas,%s gespielt · %d Leben übrig,%s écoulé · %d vies restantes,%s trascorso · %d vite rimaste,%s berlalu · sisa %d nyawa
+More puzzles,Más puzles,Mais desafios,Mehr Rätsel,Plus de grilles,Altri puzzle,Teka-teki lain
+Cube · Killer · Diagonal · 6 × 6,Cubo · Killer · Diagonal · 6 × 6,Cubo · Killer · Diagonal · 6 × 6,Würfel · Killer · Diagonal · 6 × 6,Cube · Killer · Diagonale · 6 × 6,Cubo · Killer · Diagonale · 6 × 6,Kubus · Killer · Diagonal · 6 × 6
+New,Nuevo,Novo,Neu,Nouveau,Nuovo,Baru
+Statistics,Estadísticas,Estatísticas,Statistiken,Statistiques,Statistiche,Statistik
+Performance log,Registro de rendimiento,Registro de desempenho,Leistungsprotokoll,Journal des performances,Registro prestazioni,Catatan performa
+Played,Jugadas,Jogadas,Gespielt,Jouées,Giocate,Dimainkan
+Win rate,% victorias,% vitórias,Siegquote,% victoires,% vittorie,Rasio menang
+Day streak,Racha,Sequência,Tagesserie,Série,Serie,Runtunan
+Level,Nivel,Nível,Stufe,Niveau,Livello,Level
+Best / avg,Mejor / media,Melhor / média,Beste / Ø,Record / moy.,Record / media,Terbaik / rata2
+%d played,%d jugadas,%d jogadas,%d gespielt,%d jouées,%d giocate,%d dimainkan
+%d played · best run %d,%d jugadas · mejor racha %d,%d jogadas · melhor sequência %d,%d gespielt · beste Serie %d,%d jouées · meilleure série %d,%d giocate · serie migliore %d,%d dimainkan · runtunan terbaik %d
+avg %s,media %s,média %s,Ø %s,moy. %s,media %s,rata2 %s
+Daily puzzles,Puzles diarios,Desafios diários,Tagesrätsel,Grilles du jour,Puzzle giornalieri,Teka-teki harian
+Last 28 days · %d solved,Últimos 28 días · %d resueltos,Últimos 28 dias · %d resolvidos,Letzte 28 Tage · %d gelöst,28 derniers jours · %d résolues,Ultimi 28 giorni · %d risolti,28 hari terakhir · %d selesai
+Winner,Ganador,Vencedor,Gewinner,Vainqueur,Vincitore,Pemenang
+Win games,Gana partidas,Vença partidas,Gewinne Spiele,Gagnez des parties,Vinci partite,Menangkan permainan
+Flawless,Impecable,Impecável,Makellos,Parfait,Impeccabile,Sempurna
+Win with 0 mistakes,Gana sin errores,Vença sem erros,Gewinne ohne Fehler,Gagnez sans erreur,Vinci senza errori,Menang tanpa salah
+Warm Streak,Racha caliente,Sequência quente,Heiße Serie,Série chaude,Serie calda,Runtunan hangat
+Daily puzzle streak,Racha de puzles diarios,Sequência de desafios diários,Serie bei Tagesrätseln,Série de grilles du jour,Serie di puzzle giornalieri,Runtunan teka-teki harian
+Cube Explorer,Explorador del cubo,Explorador do cubo,Würfel-Entdecker,Explorateur du cube,Esploratore del cubo,Penjelajah kubus
+Solve Cube puzzles,Resuelve puzles de cubo,Resolva desafios do cubo,Löse Würfelrätsel,Résolvez des grilles Cube,Risolvi puzzle Cubo,Selesaikan teka-teki kubus
+Speedster,Velocista,Velocista,Sprinter,Sprinteur,Velocista,Kilat
+Win under par time,Gana por debajo del objetivo,Vença abaixo do tempo-alvo,Gewinne unter der Richtzeit,Gagnez sous le temps de référence,Vinci sotto il tempo di riferimento,Menang di bawah waktu target
+Expert Mind,Mente experta,Mente especialista,Expertengeist,Esprit expert,Mente esperta,Pikiran ahli
+Win on Expert,Gana en Experto,Vença no Especialista,Gewinne auf Experte,Gagnez en Expert,Vinci in Esperto,Menang di level Ahli
+Tile Newbie,Novato de fichas,Novato das peças,Feld-Neuling,Novice des cases,Novizio delle tessere,Pemula petak
+Tile Tinkerer,Manitas de fichas,Ajeitador de peças,Feld-Tüftler,Bricoleur de cases,Smanettone delle tessere,Pengutak-atik petak
+Grid Gardener,Jardinero de cuadrículas,Jardineiro da grade,Gittergärtner,Jardinier de grilles,Giardiniere di griglie,Tukang kebun kisi
+Box Boss,Jefe de cajas,Chefe das caixas,Block-Boss,Patron des blocs,Capo dei riquadri,Bos kotak
+Number Ninja,Ninja de números,Ninja dos números,Zahlen-Ninja,Ninja des chiffres,Ninja dei numeri,Ninja angka
+Sudoku Sage,Sabio del Sudoku,Sábio do Sudoku,Sudoku-Weiser,Sage du Sudoku,Saggio del Sudoku,Bijak Sudoku
+Locked,Bloqueado,Bloqueado,Gesperrt,Verrouillé,Bloccato,Terkunci
+Bronze,Bronce,Bronze,Bronze,Bronze,Bronzo,Perunggu
+Silver,Plata,Prata,Silber,Argent,Argento,Perak
+Gold,Oro,Ouro,Gold,Or,Oro,Emas
+Difficulty bonus,Bonus de dificultad,Bônus de dificuldade,Schwierigkeitsbonus,Bonus de difficulté,Bonus difficoltà,Bonus kesulitan
+No mistakes,Sin errores,Sem erros,Keine Fehler,Sans erreur,Nessun errore,Tanpa salah
+Good try,Buen intento,Boa tentativa,Guter Versuch,Bel essai,Bel tentativo,Usaha bagus
+Easy,Fácil,Fácil,Leicht,Facile,Facile,Mudah
+Medium,Medio,Médio,Mittel,Moyen,Medio,Sedang
+Hard,Difícil,Difícil,Schwer,Difficile,Difficile,Sulit
+Expert,Experto,Especialista,Experte,Expert,Esperto,Ahli
+Extreme,Extremo,Extremo,Extrem,Extrême,Estremo,Ekstrem
+Butter,Mantequilla,Manteiga,Butter,Beurre,Burro,Mentega
+Midnight,Medianoche,Meia-noite,Mitternacht,Minuit,Mezzanotte,Tengah malam
+Clear,Claro,Nítido,Klar,Net,Nitido,Jelas
+Light,Claro,Claro,Hell,Clair,Chiaro,Terang
+Dark,Oscuro,Escuro,Dunkel,Sombre,Scuro,Gelap
+Ocean,Océano,Oceano,Ozean,Océan,Oceano,Samudra
+Forest,Bosque,Floresta,Wald,Forêt,Foresta,Hutan
+Sunset,Atardecer,Pôr do sol,Sonnenuntergang,Coucher de soleil,Tramonto,Senja
+Enjoying Sudoku 3D?,¿Te gusta Sudoku 3D?,Está gostando do Sudoku 3D?,Gefällt dir Sudoku 3D?,Vous aimez Sudoku 3D ?,Ti piace Sudoku 3D?,Suka Sudoku 3D?
+A quick rating helps other puzzle fans find the game.,Una valoración rápida ayuda a otros fans a encontrar el juego.,Uma avaliação rápida ajuda outros fãs a encontrar o jogo.,"Eine kurze Bewertung hilft anderen Rätselfans, das Spiel zu finden.",Une note rapide aide d'autres fans à trouver le jeu.,Una valutazione veloce aiuta altri appassionati a trovare il gioco.,Rating singkat membantu penggemar teka-teki lain menemukan game ini.
+Rate now,Valorar,Avaliar,Bewerten,Noter,Valuta,Beri rating
+days,días,dias,Tage,jours,giorni,hari
+Not now,Ahora no,Agora não,Nicht jetzt,Pas maintenant,Non ora,Nanti saja

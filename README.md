@@ -83,6 +83,15 @@ Futuristic restyle of every screen, following the "Sudoku 3D Neon UI" design can
   `action_color()` / `action_ink()` colour primary buttons. The lattice grid, glows and 3D bloom are off.
 - Settings moves existing players to Butter Pop once (`look` = 2); they can switch back in Settings.
 
+## More modes, helpers and languages (v1.5.0)
+- **Modes:** Killer, Diagonal and Mini 6 × 6 (`scripts/logic/variant.gd`: one rules adapter, solver and generator for all three; `scripts/board3d/variant_board_view.gd` draws dashed cages with sums and lilac diagonals). Extreme level for every mode. Stats keys: Classic 0–4, Cube 10–14, Killer 20–24, Diagonal 30–34, 6 × 6 40–44.
+- **Daily archive** (`scenes/archive.tscn`): play past days. They count for the calendar and the monthly badge (20 dailies in a month), not the streak. **Weekly challenge:** one Expert puzzle per ISO week (`Daily.weekly_puzzle`), +100 XP.
+- **Helpers:** Auto-notes, smart hints that explain the step (`GameModel.hint_info`), digit lock (long-press a number), optional mistake limit (relaxed mode), first-run tutorial and How to play (`scripts/ui/how_to_play.gd`).
+- **Accessibility:** large text (`UI.text_size`), the colour-blind safe "Clear" theme (Okabe-Ito colours), left-handed layout, tablet content width (`UI.MAX_CONTENT_W`), haptics on completion and loss.
+- **Languages:** English plus es, pt, de, fr, it, id. Edit `scripts_tools/i18n/translations.py`, then run `python3 scripts_tools/i18n/make_translations.py` (checks placeholders and that every `tr()` key is translated) and re-import. Labels translate automatically; format strings use `tr("...") % args`. Screenshots in a language: `-- --lang de`.
+- **Rating prompt:** after 3 wins, once more at 15 if "Not now"; opens the Play Store page. Never tied to rewards.
+- **Store:** `store/store_listing.md` (keyword title, descriptions, 6 translated listings, release notes), `store/review_replies.md`, promo video via `scripts_tools/make_promo_video.sh`.
+
 ## Google Play Games (v1.3.0)
 Optional online layer; the game stays fully playable offline and on desktop every call is a no-op.
 - Plugin: `addons/GodotPlayGameServices` (godot-sdk-integrations v3.4.0, MIT), enabled in `project.godot`.
