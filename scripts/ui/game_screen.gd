@@ -73,7 +73,10 @@ func _ready() -> void:
 				_start_cube(p.get("difficulty", Generator.Difficulty.EASY))
 		"daily":
 			if saved.is_empty() or not _resume():
-				_start_daily()
+				_start_daily(p.get("date", ""))
+		"weekly":
+			if saved.is_empty() or not _resume():
+				_start_weekly()
 		_:
 			if saved.is_empty() or not _resume():
 				_start_new(p.get("difficulty", Generator.Difficulty.MEDIUM))
@@ -351,11 +354,16 @@ func _start_cube(difficulty: int) -> void:
 	mode = "cube"
 	_begin(Cube.generate(difficulty))
 
-func _start_daily() -> void:
+## `key` "YYYY-MM-DD" plays a past day from the archive; "" = today.
+func _start_daily(key: String = "") -> void:
 	mode = "daily"
-	var d := Time.get_date_dict_from_system()
-	daily_key = UI.today_key()
-	_begin(Daily.puzzle_for_date(d["year"], d["month"], d["day"]))
+	daily_key = key if key != "" else UI.today_key()
+	_begin(Daily.puzzle_for_key(daily_key))
+
+func _start_weekly() -> void:
+	mode = "weekly"
+	daily_key = Daily.this_week_key()
+	_begin(Daily.weekly_puzzle(daily_key))
 
 func _begin(data: Dictionary) -> void:
 	model.start(data)
@@ -369,7 +377,9 @@ func _begin(data: Dictionary) -> void:
 
 func _title_text() -> String:
 	if mode == "daily":
-		return "Daily · " + daily_key
+		return ("Daily · " if daily_key == UI.today_key() else "Archive · ") + daily_key
+	if mode == "weekly":
+		return "Weekly · " + daily_key.substr(5)
 	if mode == "cube":
 		return "Cube · " + Generator.NAMES[model.difficulty]
 	return Generator.NAMES[model.difficulty] + " · Classic"
@@ -469,11 +479,17 @@ func _finish(won: bool) -> void:
 	SaveGame.clear()
 	var new_best: bool = Stats.data.record(_stats_key(), won, model.elapsed)
 	var first_daily := false
+	var first_weekly := false
 	if won and mode == "daily":
-		first_daily = Stats.data.record_daily(daily_key, model.elapsed)
+		if daily_key == UI.today_key():
+			first_daily = Stats.data.record_daily(daily_key, model.elapsed)
+		else:
+			Stats.data.record_archive(daily_key, model.elapsed)
+	if won and mode == "weekly":
+		first_weekly = Stats.data.record_weekly(daily_key, model.elapsed)
 	Stats.save()
 	var reward: Dictionary = Rewards.data.apply_result(model.difficulty, won, model.mistakes, model.elapsed,
-		mode == "cube", first_daily, Stats.data.daily_streak(UI.today_key()))
+		mode == "cube", first_daily, Stats.data.daily_streak(UI.today_key()), first_weekly)
 	Rewards.save()
 	PlayGames.sync()   # achievements, leaderboards, cloud save (no-op when not signed in)
 	if won:
@@ -495,7 +511,9 @@ func _clear_end() -> VBoxContainer:
 
 func _level_text() -> String:
 	if mode == "daily":
-		return "Daily"
+		return "Daily" if daily_key == UI.today_key() else "Archive"
+	if mode == "weekly":
+		return "Weekly challenge"
 	return ("Cube " if mode == "cube" else "") + Generator.NAMES[model.difficulty]
 
 func _build_win(res: Dictionary, new_best: bool, first_daily: bool) -> void:
@@ -517,7 +535,7 @@ func _build_win(res: Dictionary, new_best: bool, first_daily: bool) -> void:
 	head.add_child(UI.title_label("Clean solve" if model.mistakes == 0 else "Solved", 96, HORIZONTAL_ALIGNMENT_CENTER))
 	var sub := "%s · %d %s" % [UI.fmt_time(model.elapsed), model.mistakes, "mistake" if model.mistakes == 1 else "mistakes"]
 	if mode != "cube":
-		sub += " · par %d min" % int(RewardsData.PAR_TIMES[clampi(model.difficulty, 0, 3)] / 60.0)
+		sub += " · par %d min" % int(RewardsData.PAR_TIMES[clampi(model.difficulty, 0, 4)] / 60.0)
 	head.add_child(UI.mono(sub, 27, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
 	if new_best:
 		head.add_child(UI.mono("New best time", 27, p["accent"], HORIZONTAL_ALIGNMENT_CENTER))

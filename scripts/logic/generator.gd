@@ -5,7 +5,7 @@ extends RefCounted
 
 const Solver := preload("res://scripts/logic/solver.gd")
 
-enum Difficulty { EASY, MEDIUM, HARD, EXPERT }
+enum Difficulty { EASY, MEDIUM, HARD, EXPERT, EXTREME }
 
 ## Target number of clues (givens) left. Removal stops once reached; if the
 ## uniqueness constraint blocks it the puzzle simply keeps a few more clues.
@@ -14,6 +14,7 @@ const TARGET_CLUES := {
 	Difficulty.MEDIUM: 34,
 	Difficulty.HARD: 30,
 	Difficulty.EXPERT: 25,
+	Difficulty.EXTREME: 21,
 }
 
 const NAMES := {
@@ -21,6 +22,7 @@ const NAMES := {
 	Difficulty.MEDIUM: "Medium",
 	Difficulty.HARD: "Hard",
 	Difficulty.EXPERT: "Expert",
+	Difficulty.EXTREME: "Extreme",
 }
 
 ## Returns {puzzle, solution, difficulty, seed, clues}. seed < 0 picks a random one.

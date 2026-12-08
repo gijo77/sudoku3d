@@ -7,7 +7,7 @@ const Generator := preload("res://scripts/logic/generator.gd")
 const Cube := preload("res://scripts/logic/cube_sudoku.gd")
 const RewardsData := preload("res://scripts/game/rewards_data.gd")
 
-const LEVEL_COLORS := [Color("4BE3A0"), Color("3EE6FF"), Color("9B8CFF"), Color("FF6FA8")]
+const LEVEL_COLORS := [Color("4BE3A0"), Color("3EE6FF"), Color("9B8CFF"), Color("FF6FA8"), Color("FF8A3D")]
 
 var cube := false
 var _list: VBoxContainer
@@ -54,10 +54,10 @@ func _level_card(d: int) -> Control:
 	meter.custom_minimum_size = Vector2(80, 80)
 	meter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	meter.draw.connect(func() -> void:
-		for k in 4:
-			var h := 28.0 + k * 17.0
+		for k in 5:
+			var h := 24.0 + k * 14.0
 			var c := col if k <= d else Color(ThemeManager.palette["line"], 0.22)
-			meter.draw_rect(Rect2(k * 20.0, meter.size.y - h, 14.0, h), c))
+			meter.draw_rect(Rect2(k * 16.0, meter.size.y - h, 11.0, h), c))
 	row.add_child(meter)
 	var mid := UI.vbox(8)
 	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL

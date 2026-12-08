@@ -4,7 +4,7 @@ extends Control
 
 const UI := preload("res://scripts/ui/ui_kit.gd")
 const Generator := preload("res://scripts/logic/generator.gd")
-const LEVEL_COLORS := [Color("4BE3A0"), Color("3EE6FF"), Color("9B8CFF"), Color("FF6FA8")]
+const LEVEL_COLORS := [Color("4BE3A0"), Color("3EE6FF"), Color("9B8CFF"), Color("FF6FA8"), Color("FF8A3D")]
 
 var cube := false
 var _body: VBoxContainer
@@ -44,14 +44,15 @@ func _fill() -> void:
 	var table := UI.card(40)
 	var tv := UI.vbox(0)
 	table.add_child(tv)
-	tv.add_child(_row(UI.mono("Level", 24), UI.mono("Win rate", 24), UI.mono("Best", 24, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_RIGHT), 70))
+	tv.add_child(_row(UI.mono("Level", 24), UI.mono("Win rate", 24), UI.mono("Best / avg", 24, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_RIGHT), 70))
 	for d in Generator.NAMES:
 		var n: int = s.played(d + off)
 		var rate: float = s.win_rate(d + off)
 		var best: float = s.best_time(d + off)
 		var name_col := UI.vbox(2)
 		name_col.add_child(UI.title_label(Generator.NAMES[d], 42))
-		name_col.add_child(UI.dim("%d played" % n, 30))
+		var ws: Dictionary = s.win_streak(d + off)
+		name_col.add_child(UI.dim("%d played" % n if ws["best"] < 2 else "%d played · best run %d" % [n, ws["best"]], 28))
 		var bar_row := UI.hbox(22)
 		var b: Control = UI.bar(rate if n > 0 else 0.0, LEVEL_COLORS[d], 16)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -59,9 +60,13 @@ func _fill() -> void:
 		var pct := UI.title_label("%d%%" % int(round(rate * 100.0)) if n > 0 else "-", 36, HORIZONTAL_ALIGNMENT_RIGHT)
 		pct.custom_minimum_size.x = 110
 		bar_row.add_child(pct)
-		var bt := UI.title_label(UI.fmt_time(best) if best >= 0.0 else "-", 42, HORIZONTAL_ALIGNMENT_RIGHT)
+		var bt := UI.vbox(2)
+		bt.add_child(UI.title_label(UI.fmt_time(best) if best >= 0.0 else "-", 42, HORIZONTAL_ALIGNMENT_RIGHT))
+		var avg: float = s.avg_time(d + off)
+		if avg >= 0.0:
+			bt.add_child(UI.mono("avg " + UI.fmt_time(avg), 22, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_RIGHT))
 		tv.add_child(_divider())
-		tv.add_child(_row(name_col, bar_row, bt, 140))
+		tv.add_child(_row(name_col, bar_row, bt, 126))
 	_body.add_child(table)
 	_body.add_child(_daily_card())
 

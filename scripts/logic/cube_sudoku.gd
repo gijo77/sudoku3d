@@ -12,7 +12,7 @@ const CELLS := 64
 const DIGITS := 4
 const ALL_MASK := 0xF
 
-const TARGET_CLUES := {0: 36, 1: 30, 2: 26, 3: 22}   # Easy .. Expert (Generator.Difficulty order)
+const TARGET_CLUES := {0: 36, 1: 30, 2: 26, 3: 22, 4: 18}   # Easy .. Extreme (Generator.Difficulty order)
 
 static var _peers: Array = []
 static var _units: Array = []

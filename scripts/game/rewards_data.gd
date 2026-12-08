@@ -15,9 +15,9 @@ const MEDALS := [
 const THEME_RANKS := {"pop": 1, "pop_dark": 1, "light": 1, "dark": 1, "ocean": 3, "forest": 6, "sunset": 10}
 
 const TITLES := ["Tile Newbie", "Tile Tinkerer", "Grid Gardener", "Box Boss", "Number Ninja", "Sudoku Sage"]
-const DIFFICULTY_BONUS := [0, 15, 30, 45]
+const DIFFICULTY_BONUS := [0, 15, 30, 45, 70]
 ## Par solve times in seconds per difficulty (Easy..Expert) for the Speedster medal.
-const PAR_TIMES := [240.0, 420.0, 720.0, 1200.0]
+const PAR_TIMES := [240.0, 420.0, 720.0, 1200.0, 1800.0]
 const TIER_NAMES := ["Locked", "Bronze", "Silver", "Gold"]
 
 var xp := 0
@@ -83,7 +83,7 @@ static func tier_for(count: int, tiers: Array) -> int:
 
 ## Records a finished game. Returns what changed so the UI can show it:
 ## {xp, parts: [[label, amount]...], rank_before, rank_after, new_medals: [{id, tier}], new_themes: [key]}
-func apply_result(difficulty: int, won: bool, mistakes: int, time: float, cube: bool, daily_first: bool, streak: int) -> Dictionary:
+func apply_result(difficulty: int, won: bool, mistakes: int, time: float, cube: bool, daily_first: bool, streak: int, weekly_first: bool = false) -> Dictionary:
 	var parts: Array = []
 	var rank_before := rank()
 	var before := {}
@@ -91,22 +91,24 @@ func apply_result(difficulty: int, won: bool, mistakes: int, time: float, cube: 
 		before[m["id"]] = medal_tier(m["id"])
 	if won:
 		parts.append(["Solved", 60 + (10 if cube else 0)])
-		var bonus: int = DIFFICULTY_BONUS[clampi(difficulty, 0, 3)]
+		var bonus: int = DIFFICULTY_BONUS[clampi(difficulty, 0, 4)]
 		if bonus > 0:
 			parts.append(["Difficulty bonus", bonus])
 		if mistakes == 0:
 			parts.append(["No mistakes", 30])
 		if daily_first:
 			parts.append(["Daily puzzle", 50])
+		if weekly_first:
+			parts.append(["Weekly challenge", 100])
 		counters["wins"] = int(counters["wins"]) + 1
 		if mistakes == 0:
 			counters["flawless"] = int(counters["flawless"]) + 1
 		if cube:
 			counters["cube_wins"] = int(counters["cube_wins"]) + 1
 		else:
-			if time <= PAR_TIMES[clampi(difficulty, 0, 3)]:
+			if time <= PAR_TIMES[clampi(difficulty, 0, 4)]:
 				counters["fast_wins"] = int(counters["fast_wins"]) + 1
-			if difficulty == 3:
+			if difficulty >= 3:
 				counters["expert_wins"] = int(counters["expert_wins"]) + 1
 	else:
 		parts.append(["Good try", 10])

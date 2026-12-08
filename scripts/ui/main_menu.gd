@@ -8,6 +8,7 @@ const Ring := preload("res://scripts/ui/ring.gd")
 const IsoArt := preload("res://scripts/ui/iso_art.gd")
 const Glyph := preload("res://scripts/ui/glyph_icon.gd")
 const Generator := preload("res://scripts/logic/generator.gd")
+const Daily := preload("res://scripts/logic/daily.gd")
 
 func _ready() -> void:
 	var v := UI.make_screen(self)
@@ -17,8 +18,22 @@ func _ready() -> void:
 	var p: Dictionary = ThemeManager.palette
 
 	v.add_child(_top_row())
-	var logo: Control = IsoArt.make("logo", 0, 430)
-	v.add_child(logo)
+	# everything between the top chips and the dock scrolls on short screens
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	v.add_child(scroll)
+	var pad := MarginContainer.new()   # room for the cards' hard shadows
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_theme_constant_override("margin_right", 14)
+	pad.add_theme_constant_override("margin_bottom", 16)
+	scroll.add_child(pad)
+	var content := UI.vbox(30)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_child(content)
+	var logo: Control = IsoArt.make("logo", 0, 300 if SaveGame.exists() else 380)
+	content.add_child(logo)
 
 	var title := UI.vbox(8)
 	var name_row := UI.hbox(0)
@@ -31,27 +46,30 @@ func _ready() -> void:
 	var months := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 	var sub := "Daily grid %s · %d %s" % ["solved" if done else "online", d["day"], months[d["month"] - 1]]
 	title.add_child(UI.mono(sub, 28, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
-	v.add_child(title)
+	content.add_child(title)
 
 	if SaveGame.exists():
 		var resume := _resume_card()
 		if resume:
-			v.add_child(resume)
+			content.add_child(resume)
 
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 33)
 	grid.add_theme_constant_override("v_separation", 33)
-	v.add_child(grid)
-	grid.add_child(_tile_card("New game", "Easy to Expert", "plus", p["accent"], "", func(): Nav.go("res://scenes/difficulty.tscn")))
+	content.add_child(grid)
+	grid.add_child(_tile_card("New game", "Easy to Extreme", "plus", p["accent"], "", func(): Nav.go("res://scenes/difficulty.tscn")))
 	grid.add_child(_tile_card("Daily puzzle", "Solved today" if done else "Not solved yet", "calendar", p["accent2"],
 		"" if done else "+50 XP", func(): Nav.start_game({"mode": "daily"})))
+	var wk_done: bool = Stats.data.weekly.has(Daily.this_week_key())
+	grid.add_child(_tile_card("Weekly", "Expert · solved" if wk_done else "Expert challenge", "flag", p["reward"],
+		"" if wk_done else "+100 XP", func(): Nav.start_game({"mode": "weekly"})))
+	grid.add_child(_tile_card("Archive", "Play past dailies", "book", p["accent"], "", func(): Nav.go("res://scenes/archive.tscn")))
 
-	v.add_child(_cube_card())
+	content.add_child(_cube_card())
 	if OS.has_feature("pc"):
 		var q := UI.button("Quit", func(): get_tree().quit(), 110)
-		v.add_child(q)
-	v.add_child(UI.spacer())
+		content.add_child(q)
 	v.add_child(UI.nav_dock("Home"))
 
 func _top_row() -> Control:
@@ -139,7 +157,7 @@ func _resume_card() -> Control:
 	return UI.card_button(row, func(): Nav.start_game({"mode": "resume"}), Color(p["accent"], 0.5), Color(p["accent"], 0.12))
 
 func _tile_card(title: String, sub: String, glyph: String, col: Color, tag: String, cb: Callable) -> Control:
-	var v := UI.vbox(50)
+	var v := UI.vbox(30)
 	var top := UI.hbox(0)
 	top.add_child(UI.icon_tile(glyph, col))
 	top.add_child(_hfill())
