@@ -767,11 +767,15 @@ func _celebrate(result: int, idx: int) -> void:
 			view.play_wave(unit, idx)
 		if not units.is_empty() and model.status == Model.Status.PLAYING:
 			Audio.play("complete")
+			if Settings.vibration:
+				Input.vibrate_handheld(25)
 	if model.status == Model.Status.WON:
 		Audio.play("win")
 		view.play_win()
 	elif model.status == Model.Status.LOST:
 		Audio.play("lose")
+		if Settings.vibration:
+			Input.vibrate_handheld(200)
 
 func _on_erase() -> void:
 	if selected >= 0:

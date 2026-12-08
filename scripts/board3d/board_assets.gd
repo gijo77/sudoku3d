@@ -21,7 +21,7 @@ func _init() -> void:
 	tile_mesh.size = Vector3(Layout.TILE, Layout.TILE_H, Layout.TILE)
 	for d in range(1, 10):
 		digit_meshes.append(_text_mesh(str(d), 120, 0.0065, DIGIT_DEPTH))
-		note_meshes.append(_text_mesh(str(d), 120, 0.0032, 0.02))
+		note_meshes.append(_text_mesh(str(d), 120, 0.0039 if Settings.large_text else 0.0032, 0.02))
 	var pal: Dictionary = ThemeManager.palette
 	# Neon look: lit states and player digits emit their colour (bloom picks it
 	# up when glow is on). Light theme keeps emission low so it stays crisp.

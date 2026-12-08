@@ -30,6 +30,11 @@ static func safe_margins(vp: Viewport) -> Dictionary:
 static func apply_safe_area(m: MarginContainer, base: int, top_extra: int = 0) -> void:
 	var update := func() -> void:
 		var mg := safe_margins(m.get_viewport())
+		# tablets: keep content at phone-like width, centred
+		var vis := m.get_viewport().get_visible_rect().size
+		var wide := maxi(0, int((vis.x - MAX_CONTENT_W) / 2.0))
+		mg["left"] += wide
+		mg["right"] += wide
 		m.add_theme_constant_override("margin_left", base + int(mg["left"]))
 		m.add_theme_constant_override("margin_top", base + top_extra + int(mg["top"]))
 		m.add_theme_constant_override("margin_right", base + int(mg["right"]))
@@ -82,10 +87,18 @@ static func header(title: String, kicker: String = "", back: Callable = Callable
 
 # --- Text --------------------------------------------------------------------
 
+## Text scale for body and HUD text when Settings.large_text is on.
+const LARGE_TEXT := 1.15
+## Widest content column; wider screens (tablets) get side margins.
+const MAX_CONTENT_W := 1240.0
+
+static func text_size(size: int, k: float = LARGE_TEXT) -> int:
+	return int(round(size * k)) if Settings.large_text else size
+
 static func label(text: String, size: int = 38, align: int = HORIZONTAL_ALIGNMENT_LEFT, color: Color = Color(0, 0, 0, 0)) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", text_size(size))
 	l.horizontal_alignment = align as HorizontalAlignment
 	if color.a > 0.0:
 		l.add_theme_color_override("font_color", color)
@@ -96,6 +109,7 @@ static func label(text: String, size: int = 38, align: int = HORIZONTAL_ALIGNMEN
 static func title_label(text: String, size: int = 72, align: int = HORIZONTAL_ALIGNMENT_LEFT, color: Color = Color(0, 0, 0, 0)) -> Label:
 	var l := label(text, size, align, color)
 	l.add_theme_font_override("font", ThemeManager.font_head)
+	l.add_theme_font_size_override("font_size", text_size(size, 1.05))   # titles are already large
 	return l
 
 static func heading(text: String, size: int = 84) -> Label:
@@ -105,6 +119,7 @@ static func heading(text: String, size: int = 84) -> Label:
 static func mono(text: String, size: int = 28, color: Color = Color(0, 0, 0, 0), align: int = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := label(text.to_upper(), size, align, color if color.a > 0.0 else ThemeManager.palette["dim"])
 	l.add_theme_font_override("font", ThemeManager.font_mono)
+	l.add_theme_font_size_override("font_size", text_size(size, 1.1))
 	return l
 
 static func dim(text: String, size: int = 34, align: int = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
@@ -446,6 +461,25 @@ static func nav_dock(current: String) -> Control:
 	return p
 
 # --- Misc ----------------------------------------------------------------------
+
+## Scrolling column added to `parent` (fills the free height, no visible bar,
+## room on the right/bottom for the Butter Pop hard shadows). Add content to the result.
+static func scroll_body(parent: Control, sep: int = 30) -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	parent.add_child(scroll)
+	var pad := MarginContainer.new()
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_theme_constant_override("margin_right", 14)
+	pad.add_theme_constant_override("margin_bottom", 16)
+	scroll.add_child(pad)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", sep)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_child(body)
+	return body
 
 static func spacer() -> Control:
 	var c := Control.new()

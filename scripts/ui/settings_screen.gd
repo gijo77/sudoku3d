@@ -11,8 +11,8 @@ var _howto: Control
 const PRIVACY_URL := "https://gijo77.github.io/sudoku3d/"
 
 func _ready() -> void:
-	var v := UI.make_screen(self, "Settings", "System")
-	v.add_theme_constant_override("separation", 30)
+	var screen := UI.make_screen(self, "Settings", "System")
+	var v := UI.scroll_body(screen, 30)
 	v.add_child(_group("Sound and feel", [["Sound effects", "sound", "sound"], ["Music", "music", "music"], ["Vibration", "vibration", "vibration"]]))
 	v.add_child(_group("Play", [["Mistake limit (3 lives)", "mistake_limit", "heart"], ["Left-handed layout", "left_handed", "swap"], ["Large text", "large_text", "text"]]))
 	v.add_child(_group("Board", [["Highlight row, column, box", "highlight_peers", "peers"], ["Highlight same numbers", "highlight_same", "same"], ["High quality 3D", "quality_high", "cube"]]))
@@ -22,8 +22,7 @@ func _ready() -> void:
 	v.add_child(tv)
 	v.add_child(_help_row())
 	v.add_child(_privacy_row())
-	v.add_child(UI.spacer())
-	v.add_child(UI.nav_dock("Settings"))
+	screen.add_child(UI.nav_dock("Settings"))
 
 func _group(title: String, items: Array) -> Control:
 	var v := UI.vbox(14)
@@ -50,12 +49,15 @@ func _group(title: String, items: Array) -> Control:
 ## One tile per theme; locked themes show their unlock rank and cannot be picked.
 func _theme_row() -> Control:
 	var p: Dictionary = ThemeManager.palette
-	var row := UI.hbox(22)
+	var row := GridContainer.new()
+	row.columns = 4
+	row.add_theme_constant_override("h_separation", 22)
+	row.add_theme_constant_override("v_separation", 22)
 	for key in ThemeManager.PALETTES:
 		var open: bool = Rewards.data.theme_unlocked(key)
 		var cur: bool = key == Settings.theme_name
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, 250)
+		b.custom_minimum_size = Vector2(0, 236)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.disabled = not open
 		var e := StyleBoxEmpty.new()

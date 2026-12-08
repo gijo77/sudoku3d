@@ -12,7 +12,7 @@ const MEDALS := [
 ]
 
 ## Minimum rank needed to use each theme.
-const THEME_RANKS := {"pop": 1, "pop_dark": 1, "light": 1, "dark": 1, "ocean": 3, "forest": 6, "sunset": 10}
+const THEME_RANKS := {"pop": 1, "pop_dark": 1, "pop_cb": 1, "light": 1, "dark": 1, "ocean": 3, "forest": 6, "sunset": 10}
 
 const TITLES := ["Tile Newbie", "Tile Tinkerer", "Grid Gardener", "Box Boss", "Number Ninja", "Sudoku Sage"]
 const DIFFICULTY_BONUS := [0, 15, 30, 45, 70]
