@@ -13,11 +13,18 @@ var theme_name := "pop"            # see ThemeManager.PALETTES
 var highlight_peers := true        # row / column / box
 var highlight_same := true         # same digit
 var quality_high := true           # shadows + anti-aliasing (turn off for slow phones)
+var mistake_limit := true          # 3 lives; off = relaxed, unlimited mistakes
+var large_text := false            # bigger UI text and board notes
+var left_handed := false           # mirrors the HUD and action row
+var tutorials_seen := []           # tutorial ids already shown ("classic", "cube", ...)
+var review_state := 0              # in-app review prompt: 0 not asked, 1 later, 2 done
+var language := ""                 # "" = follow the device
 ## Bumped when the default look changes; older saves are moved to it once.
 const LOOK_VERSION := 2
 var look := LOOK_VERSION
 
-const KEYS := ["sound", "music", "vibration", "theme_name", "highlight_peers", "highlight_same", "quality_high", "look"]
+const KEYS := ["sound", "music", "vibration", "theme_name", "highlight_peers", "highlight_same", "quality_high", "look",
+	"mistake_limit", "large_text", "left_handed", "tutorials_seen", "review_state", "language"]
 
 func _ready() -> void:
 	var cfg := ConfigFile.new()
@@ -37,3 +44,12 @@ func set_value(key: String, value) -> void:
 		cfg.set_value("settings", k, get(k))
 	cfg.save(PATH)
 	changed.emit()
+
+## Marks a one-time tutorial as shown. Returns true the first time.
+func first_time(id: String) -> bool:
+	if id in tutorials_seen:
+		return false
+	var a: Array = tutorials_seen.duplicate()
+	a.append(id)
+	set_value("tutorials_seen", a)
+	return true

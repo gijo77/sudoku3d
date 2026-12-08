@@ -21,6 +21,8 @@ var grid := PackedInt32Array()
 ## Pencil notes: per-cell bit mask (bit 0 = digit 1).
 var notes := PackedInt32Array()
 var mistakes := 0
+## Mistakes that end the game; 0 = unlimited (Settings: mistake limit off).
+var max_mistakes := MAX_MISTAKES
 var hints_used := 0
 var elapsed := 0.0
 var difficulty := Generator.Difficulty.MEDIUM
@@ -119,6 +121,31 @@ func erase(idx: int) -> int:
 	_commit([[idx, grid[idx], notes[idx], 0, 0]], 0)
 	return Result.ERASED
 
+## Digits still possible in `idx` (bit mask, bit 0 = digit 1): every digit not
+## already placed in a peer cell. Works for any rules adapter.
+func candidates(idx: int) -> int:
+	var used := 0
+	for i in cells:
+		if i != idx and grid[i] != 0 and rules.is_peer(i, idx):
+			used |= 1 << (grid[i] - 1)
+	return ((1 << digits) - 1) & ~used
+
+## Fills pencil notes with every candidate in each empty cell (one undo step).
+## Returns how many cells changed.
+func auto_notes() -> int:
+	if status != Status.PLAYING:
+		return 0
+	var changes := []
+	for i in cells:
+		if grid[i] == 0:
+			var m := candidates(i)
+			if m != notes[i]:
+				changes.append([i, grid[i], notes[i], grid[i], m])
+	if changes.is_empty():
+		return 0
+	_commit(changes, 0)
+	return changes.size()
+
 ## Reveals a correct digit. Uses `idx` if it is an editable cell, otherwise
 ## finds a logical hint. Returns the cell index, or -1 if nothing to hint.
 func hint(idx: int = -1) -> int:
@@ -183,7 +210,7 @@ func _apply(changes: Array, forward: bool) -> void:
 		notes[c[0]] = c[4] if forward else c[2]
 
 func _update_status() -> void:
-	if mistakes >= MAX_MISTAKES:
+	if max_mistakes > 0 and mistakes >= max_mistakes:
 		status = Status.LOST
 	elif grid == solution:
 		status = Status.WON
@@ -193,6 +220,7 @@ func to_dict() -> Dictionary:
 		"givens": Array(givens), "solution": Array(solution), "grid": Array(grid),
 		"notes": Array(notes), "mistakes": mistakes, "hints_used": hints_used,
 		"elapsed": elapsed, "difficulty": difficulty, "seed": seed_value,
+		"max_mistakes": max_mistakes,
 	}
 
 func from_dict(d: Dictionary) -> void:
@@ -205,6 +233,7 @@ func from_dict(d: Dictionary) -> void:
 	elapsed = float(d["elapsed"])
 	difficulty = int(d["difficulty"])
 	seed_value = int(d["seed"])
+	max_mistakes = int(d.get("max_mistakes", MAX_MISTAKES))
 	status = Status.PLAYING
 	_undo.clear()
 	_redo.clear()

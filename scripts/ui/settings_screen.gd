@@ -11,6 +11,7 @@ func _ready() -> void:
 	var v := UI.make_screen(self, "Settings", "System")
 	v.add_theme_constant_override("separation", 30)
 	v.add_child(_group("Sound and feel", [["Sound effects", "sound", "sound"], ["Music", "music", "music"], ["Vibration", "vibration", "vibration"]]))
+	v.add_child(_group("Play", [["Mistake limit (3 lives)", "mistake_limit", "heart"], ["Left-handed layout", "left_handed", "swap"], ["Large text", "large_text", "text"]]))
 	v.add_child(_group("Board", [["Highlight row, column, box", "highlight_peers", "peers"], ["Highlight same numbers", "highlight_same", "same"], ["High quality 3D", "quality_high", "cube"]]))
 	var tv := UI.vbox(14)
 	tv.add_child(UI.mono("Theme", 25))

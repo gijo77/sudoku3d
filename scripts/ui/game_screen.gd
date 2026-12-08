@@ -42,6 +42,13 @@ var _notes_btn: Button
 var _pause_overlay: Control
 var _end_overlay: Control
 var _last_second := -1
+var _hearts_panel: Control
+var _relaxed_chip: Control
+## Digit lock: long-press a pad digit, then tap cells to fill it (-1 = off).
+var locked_digit := -1
+var _press_start := {}
+var _long_fired := false
+const LONG_PRESS := 0.45
 
 func _ready() -> void:
 	var p: Dictionary = Nav.params
@@ -118,6 +125,13 @@ func _build_ui() -> void:
 	hearts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hearts_panel.add_child(hearts)
 	top.add_child(hearts_panel)
+	_hearts_panel = hearts_panel
+	_relaxed_chip = UI.chip("Relaxed", p["text"], Color(0, 0, 0, 0), p["line"])
+	_relaxed_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_relaxed_chip.visible = false
+	top.add_child(_relaxed_chip)
+	if Settings.left_handed:
+		top.move_child(top.get_child(0), top.get_child_count() - 1)
 	for i in Model.MAX_MISTAKES:
 		var h: Control = Glyph.make("heart", 50, p["wrong"])
 		h.filled = true
@@ -169,19 +183,25 @@ func _build_ui() -> void:
 	_undo_btn = _action("Undo", "undo", _on_undo, actions)
 	_redo_btn = _action("Redo", "redo", _on_redo, actions)
 	_action("Erase", "erase", _on_erase, actions)
-	_notes_btn = _action("Notes off", "notes", _on_notes, actions)
+	_notes_btn = _action("Notes", "notes", _on_notes, actions)
 	_notes_btn.toggle_mode = true
 	var a2: Color = p["accent2"]
 	var on_sb := ThemeManager.glass(44, 10, Color(a2, 0.85), Color(a2, 0.18))
 	on_sb.bg_color = ThemeManager.tint(a2, 0.18)
 	_notes_btn.add_theme_stylebox_override("pressed", on_sb)
 	_notes_btn.add_theme_stylebox_override("hover_pressed", on_sb)
+	_action("Auto", "auto", _on_auto_notes, actions)
 	_action("Hint", "hint", _on_hint, actions)
+	if Settings.left_handed:
+		for i in actions.get_child_count():
+			actions.move_child(actions.get_child(actions.get_child_count() - 1), i)
 
 	var pad := UI.hbox(14)
 	root.add_child(pad)
 	for d in range(1, model.digits + 1):
-		var b := UI.button("", _on_digit.bind(d), 190, false)
+		var b := UI.button("", _on_pad.bind(d), 190, false)
+		b.button_down.connect(_on_pad_down.bind(d))
+		b.button_up.connect(func() -> void: _press_start.erase(d))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var col := UI.vbox(2)
 		col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -199,6 +219,40 @@ func _build_ui() -> void:
 	_end_overlay = _make_overlay()
 	_build_pause_overlay()
 	_build_end_overlay()
+
+## Short banner over the top of the board; tap to dismiss. Used for the digit
+## lock, auto-notes and hint explanations.
+var _toast_box: PanelContainer
+var _toast_label: Label
+var _toast_tween: Tween
+
+func _toast(text: String, secs: float = 2.4) -> void:
+	if _toast_box == null:
+		_toast_box = PanelContainer.new()
+		var sb := ThemeManager.glass(36, 30, ThemeManager.palette["line"])
+		_toast_box.add_theme_stylebox_override("panel", sb)
+		_toast_box.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		_toast_box.offset_left = 70
+		_toast_box.offset_right = -70
+		_toast_box.offset_top = UI.safe_margins(get_viewport())["top"] + 420
+		_toast_box.mouse_filter = Control.MOUSE_FILTER_STOP
+		_toast_box.gui_input.connect(func(e: InputEvent) -> void:
+			if e is InputEventMouseButton and e.pressed:
+				_toast_box.visible = false)
+		_toast_label = UI.label("", 36, HORIZONTAL_ALIGNMENT_CENTER)
+		_toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_toast_box.add_child(_toast_label)
+		add_child(_toast_box)
+		move_child(_toast_box, _pause_overlay.get_index())
+	_toast_label.text = text
+	_toast_box.visible = true
+	_toast_box.modulate.a = 1.0
+	if _toast_tween:
+		_toast_tween.kill()
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(secs)
+	_toast_tween.tween_property(_toast_box, "modulate:a", 0.0, 0.3)
+	_toast_tween.tween_callback(func() -> void: _toast_box.visible = false)
 
 func _action(text: String, glyph: String, cb: Callable, parent: Control) -> Button:
 	var b := UI.icon_button(text, glyph, cb, 150, 52)
@@ -252,7 +306,10 @@ func _fill_pause_stats() -> void:
 		ch.queue_free()
 	var p: Dictionary = ThemeManager.palette
 	_pause_stats.add_child(UI.stat_tile(UI.fmt_time(model.elapsed), "Time"))
-	_pause_stats.add_child(UI.stat_tile("%d / %d" % [Model.MAX_MISTAKES - model.mistakes, Model.MAX_MISTAKES], "Lives", p["wrong"]))
+	if model.max_mistakes > 0:
+		_pause_stats.add_child(UI.stat_tile("%d / %d" % [model.max_mistakes - model.mistakes, model.max_mistakes], "Lives", p["wrong"]))
+	else:
+		_pause_stats.add_child(UI.stat_tile(str(model.mistakes), "Mistakes", p["wrong"]))
 	_pause_stats.add_child(UI.stat_tile("%d%%" % int(round(_filled_frac() * 100.0)), "Filled"))
 
 func _filled_frac() -> float:
@@ -284,6 +341,7 @@ func _start_daily() -> void:
 
 func _begin(data: Dictionary) -> void:
 	model.start(data)
+	model.max_mistakes = Model.MAX_MISTAKES if Settings.mistake_limit else 0
 	selected = -1
 	_finished = false
 	_last_second = -1
@@ -316,6 +374,7 @@ func _resume() -> bool:
 ## Replays the same puzzle from the start.
 func _restart() -> void:
 	_set_paused(false)
+	locked_digit = -1
 	_begin({"puzzle": model.givens, "solution": model.solution, "difficulty": model.difficulty, "seed": model.seed_value})
 
 func _to_menu() -> void:
@@ -349,8 +408,10 @@ func _apply_settings() -> void:
 func _refresh() -> void:
 	view.set_state(model, selected)
 	var p: Dictionary = ThemeManager.palette
+	_hearts_panel.visible = model.max_mistakes > 0
+	_relaxed_chip.visible = model.max_mistakes == 0
 	for i in _hearts.size():
-		var alive: bool = i < Model.MAX_MISTAKES - model.mistakes
+		var alive: bool = i < model.max_mistakes - model.mistakes
 		_hearts[i].color = p["wrong"] if alive else Color(p["line"], 0.35)
 		_hearts[i].filled = alive
 		_hearts[i].queue_redraw()
@@ -358,9 +419,17 @@ func _refresh() -> void:
 	for d in range(1, model.digits + 1):
 		var left: int = model.remaining(d)
 		var b: Button = _pad_buttons[d - 1]
-		_pad_badges[d - 1].text = str(left) if left > 0 else "done"
+		if left == 0 and d == locked_digit:
+			locked_digit = -1
+		_pad_badges[d - 1].text = ("locked" if d == locked_digit else str(left)) if left > 0 else "done"
 		b.disabled = left == 0
-		if d == sel_digit and left > 0:
+		if d == locked_digit:
+			var lk := ThemeManager.fill(ThemeManager.action_color(), 44, 0, false)
+			if ThemeManager.is_pop():
+				lk.set_border_width_all(ThemeManager.POP_BORDER)
+				lk.border_color = p["line"]
+			b.add_theme_stylebox_override("normal", lk)
+		elif d == sel_digit and left > 0:
 			var hot := ThemeManager.glass(44, 10, Color(p["accent"], 0.75))
 			hot.bg_color = ThemeManager.tint(p["accent"], 0.14)
 			b.add_theme_stylebox_override("normal", hot)
@@ -573,6 +642,40 @@ func _build_loss(res: Dictionary) -> void:
 func _on_cell_tapped(idx: int) -> void:
 	Audio.play("select")
 	selected = idx
+	if locked_digit > 0 and model.is_editable(idx):
+		_on_digit(locked_digit)
+		return
+	_refresh()
+
+func _on_pad_down(d: int) -> void:
+	_long_fired = false
+	_press_start[d] = Time.get_ticks_msec()
+	get_tree().create_timer(LONG_PRESS).timeout.connect(func() -> void:
+		if _press_start.has(d) and Time.get_ticks_msec() - int(_press_start[d]) >= LONG_PRESS * 1000.0 - 20.0:
+			_long_fired = true
+			locked_digit = -1 if locked_digit == d else d
+			Audio.play("click")
+			if Settings.vibration:
+				Input.vibrate_handheld(30)
+			_toast("Tap cells to fill %d · long-press to unlock" % d if locked_digit == d else "Digit unlocked")
+			_refresh())
+
+func _on_pad(d: int) -> void:
+	if _long_fired:
+		_long_fired = false
+		return
+	Audio.play("click")
+	if locked_digit > 0 and locked_digit != d:
+		locked_digit = -1
+	_on_digit(d)
+
+func _on_auto_notes() -> void:
+	if paused:
+		return
+	var n: int = model.auto_notes()
+	if n > 0:
+		Audio.play("hint")
+		_toast("Notes filled in %d cells" % n)
 	_refresh()
 
 func _on_digit(d: int) -> void:
@@ -624,7 +727,7 @@ func _on_notes() -> void:
 	notes_mode = _notes_btn.button_pressed
 	var box: Node = _notes_btn.get_child(0)
 	var l: Label = box.get_child(1)
-	l.text = "NOTES ON" if notes_mode else "NOTES OFF"
+	l.text = "NOTES"
 	l.add_theme_color_override("font_color", ThemeManager.palette["accent2"] if notes_mode else ThemeManager.palette["text"])
 
 func _on_hint() -> void:

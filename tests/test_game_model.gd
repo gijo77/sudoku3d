@@ -162,3 +162,32 @@ func test_completed_units() -> void:
 	assert_eq(m.completed_units_at(target).size(), 0, "nothing complete yet")
 	m.place(target, m.solution[target])
 	assert_eq(m.completed_units_at(target).size(), 3, "row, column and box complete")
+
+func test_auto_notes_fill_candidates() -> void:
+	var m = _new()
+	var n: int = m.auto_notes()
+	assert_true(n > 0, "auto notes changed cells")
+	for i in 81:
+		if m.grid[i] == 0:
+			assert_true((m.notes[i] & (1 << (m.solution[i] - 1))) != 0, "solution digit is a candidate")
+			assert_eq(m.notes[i], Solver.candidates(m.grid, i), "matches solver candidates")
+	assert_eq(m.auto_notes(), 0, "second run changes nothing")
+	assert_true(m.undo(), "one undo step")
+	for i in 81:
+		assert_eq(m.notes[i], 0, "undo clears all auto notes")
+
+func test_unlimited_mistakes() -> void:
+	var m = _new()
+	m.max_mistakes = 0
+	var placed := 0
+	for i in 81:
+		if m.grid[i] == 0 and placed < 5:
+			m.place(i, _wrong_digit(m, i))
+			m.erase(i)
+			placed += 1
+	assert_eq(m.mistakes, 5, "mistakes still counted")
+	assert_eq(m.status, Model.Status.PLAYING, "never lost when unlimited")
+	var d: Dictionary = m.to_dict()
+	var m2 = Model.new()
+	m2.from_dict(d)
+	assert_eq(m2.max_mistakes, 0, "limit saved")
