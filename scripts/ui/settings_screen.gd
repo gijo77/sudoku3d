@@ -25,6 +25,7 @@ func _ready() -> void:
 	tv.add_child(_theme_row())
 	v.add_child(tv)
 	v.add_child(_help_row())
+	v.add_child(_feedback_row())
 	v.add_child(_privacy_row())
 	screen.add_child(UI.nav_dock("Settings"))
 
@@ -140,6 +141,21 @@ func _help_row() -> Control:
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(l)
 	return UI.card_button(row, func(): _howto = HowToPlay.open(self, "classic", Callable(), true))
+
+## Opens a prefilled email to the developer (closed-test feedback and support).
+func _feedback_row() -> Control:
+	var p: Dictionary = ThemeManager.palette
+	var row := UI.hbox(32)
+	var ic: Control = Glyph.make("notes", 56, p["accent"])
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(ic)
+	var col := UI.vbox(4)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_child(UI.label("Send feedback", 40))
+	col.add_child(UI.dim("Tell us what to fix or add", 30))
+	row.add_child(col)
+	return UI.card_button(row, func(): UI.send_feedback("Settings"))
 
 func _privacy_row() -> Control:
 	var p: Dictionary = ThemeManager.palette

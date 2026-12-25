@@ -501,6 +501,21 @@ static func fmt_time(seconds: float) -> String:
 	var s := int(seconds)
 	return "%d:%02d" % [s / 60, s % 60] if seconds >= 0.0 else "--:--"
 
+## Where "Send feedback" goes: the developer contact shown on the Play listing.
+const FEEDBACK_EMAIL := "eshaji90@gmail.com"
+
+## Opens the mail app with a feedback email to the developer, prefilled with the
+## version, device and where it was sent from (`context`, e.g. "Settings").
+static func send_feedback(context: String) -> void:
+	var ver: String = ProjectSettings.get_setting("application/config/version", "")
+	var subject := "Sudoku 3D feedback (v%s)" % ver
+	var body := "%s\n\n\n---\n%s\nVersion %s · %s · %s %s · %s\nTheme %s · language %s" % [
+		TranslationServer.translate("Write your feedback above this line. What did you like, what was confusing, what broke?"),
+		TranslationServer.translate("Please keep this info, it helps us fix things:"),
+		ver, context, OS.get_name(), OS.get_version(), OS.get_model_name(),
+		Settings.theme_name, TranslationServer.get_locale()]
+	OS.shell_open("mailto:%s?subject=%s&body=%s" % [FEEDBACK_EMAIL, subject.uri_encode(), body.uri_encode()])
+
 static func today_key() -> String:
 	var d := Time.get_date_dict_from_system()
 	return "%04d-%02d-%02d" % [d["year"], d["month"], d["day"]]

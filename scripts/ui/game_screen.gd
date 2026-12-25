@@ -339,8 +339,13 @@ func _build_pause_overlay() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(b)
 	btns.add_child(row)
+	var extra := UI.hbox(26)
 	var help := UI.icon_button("How to play", "help", func(): _show_how_to(), 120, 44, true)
-	btns.add_child(help)
+	var fb := UI.icon_button("Feedback", "notes", func(): UI.send_feedback("Pause · " + _title_text()), 120, 44, true)
+	for b in [help, fb]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		extra.add_child(b)
+	btns.add_child(extra)
 	c.add_child(btns)
 	v.add_child(UI.mono("Progress is saved automatically", 25, Color(0, 0, 0, 0), HORIZONTAL_ALIGNMENT_CENTER))
 
