@@ -88,6 +88,8 @@ func cage_mat() -> StandardMaterial3D:
 ## Thin glowing bar material (box dividers and the board rim).
 func line_mat() -> StandardMaterial3D:
 	var a: Color = ThemeManager.palette["accent"]
+	if ThemeManager.is_glaze():
+		return _mat(ThemeManager.palette["plate"], 0.6)   # deep grout between moonstone tiles
 	if ThemeManager.is_pop():
 		return _mat(ThemeManager.palette["line"], 0.6, 0.15)   # ink outlines
 	return _mat(a, 0.3, 0.3 if ThemeManager.is_light() else 1.6)

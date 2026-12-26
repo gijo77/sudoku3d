@@ -19,6 +19,9 @@ func add_glow(pos: Vector2, radius: float, color: Color) -> void:
 func _draw() -> void:
 	var p: Dictionary = ThemeManager.palette
 	draw_rect(Rect2(Vector2.ZERO, size), p["bg"])
+	if ThemeManager.is_glaze():
+		_draw_cosmos()
+		return
 	if ThemeManager.is_pop():
 		return   # Butter Pop: flat ground, no grid or glows
 	for g in glows:
@@ -52,3 +55,24 @@ func _glow_tex(color: Color) -> Texture2D:
 	t.height = 256
 	_tex_cache[key] = t
 	return t
+
+## Glaze "Cosmos" ground: a violet nebula glow at the top and bottom corner and
+## a fixed field of small stars (seeded, so it never flickers between frames).
+func _draw_cosmos() -> void:
+	var w := size.x
+	var top := w * 1.1
+	draw_texture_rect(_glow_tex(Color("3A1F7A", 0.95)), Rect2(Vector2(w * 0.5 - top, -top * 0.95), Vector2(top, top) * 2.0), false)
+	var low := w * 0.75
+	draw_texture_rect(_glow_tex(Color("A35FD8", 0.26)), Rect2(Vector2(w * 0.85 - low, size.y - low * 0.7), Vector2(low, low) * 2.0), false)
+	for g in glows:
+		var r: float = g["radius"]
+		var c: Vector2 = size * Vector2(g["pos"])
+		draw_texture_rect(_glow_tex(g["color"]), Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), false)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 108
+	var n := int(size.x * size.y / 26000.0)
+	for i in n:
+		var pos := Vector2(rng.randf() * size.x, rng.randf() * size.y)
+		var tint: Color = [Color.WHITE, Color("FFECBE"), Color("D6C4FF")][rng.randi() % 3]
+		var r := rng.randf_range(1.2, 3.2)
+		draw_circle(pos, r, Color(tint, rng.randf_range(0.35, 0.9)))

@@ -9,7 +9,7 @@ const PATH := "user://settings.cfg"
 var sound := true
 var music := true
 var vibration := true
-var theme_name := "pop"            # see ThemeManager.PALETTES
+var theme_name := "cosmos"         # see ThemeManager.PALETTES
 var highlight_peers := true        # row / column / box
 var highlight_same := true         # same digit
 var quality_high := true           # shadows + anti-aliasing (turn off for slow phones)
@@ -20,7 +20,7 @@ var tutorials_seen := []           # tutorial ids already shown ("classic", "cub
 var review_state := 0              # in-app review prompt: 0 not asked, 1 later, 2 done
 var language := ""                 # "" = follow the device
 ## Bumped when the default look changes; older saves are moved to it once.
-const LOOK_VERSION := 2
+const LOOK_VERSION := 3
 var look := LOOK_VERSION
 
 const KEYS := ["sound", "music", "vibration", "theme_name", "highlight_peers", "highlight_same", "quality_high", "look",
@@ -35,8 +35,8 @@ func _ready() -> void:
 		look = int(cfg.get_value("settings", "look", 1))
 		apply_language()
 		if look < LOOK_VERSION:
-			# v1.4.0: the Butter Pop redesign becomes the look for everyone once.
-			theme_name = "pop"
+			# v1.6.0: the Glaze "Cosmos" redesign becomes the look for everyone once.
+			theme_name = "cosmos"
 			set_value("look", LOOK_VERSION)
 
 ## Languages with in-game translations ("" follows the device).

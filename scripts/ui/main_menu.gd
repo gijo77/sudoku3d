@@ -58,13 +58,15 @@ func _ready() -> void:
 	grid.add_theme_constant_override("h_separation", 33)
 	grid.add_theme_constant_override("v_separation", 33)
 	content.add_child(grid)
+	var ch: Array = ThemeManager.CHAKRA
+	var gl := ThemeManager.is_glaze()
 	grid.add_child(_tile_card("New game", "Easy to Extreme", "plus", p["accent"], "", func(): Nav.go("res://scenes/difficulty.tscn")))
-	grid.add_child(_tile_card("Daily puzzle", "Solved today" if done else "Not solved yet", "calendar", p["accent2"],
+	grid.add_child(_tile_card("Daily puzzle", "Solved today" if done else "Not solved yet", "calendar", ch[4] if gl else p["accent2"],
 		"" if done else "+50 XP", func(): Nav.start_game({"mode": "daily"})))
 	var wk_done: bool = Stats.data.weekly.has(Daily.this_week_key())
-	grid.add_child(_tile_card("Weekly", "Expert · solved" if wk_done else "Expert challenge", "flag", p["reward"],
+	grid.add_child(_tile_card("Weekly", "Expert · solved" if wk_done else "Expert challenge", "flag", ch[0] if gl else p["reward"],
 		"" if wk_done else "+100 XP", func(): Nav.start_game({"mode": "weekly"})))
-	grid.add_child(_tile_card("Archive", "Play past dailies", "book", p["accent"], "", func(): Nav.go("res://scenes/archive.tscn")))
+	grid.add_child(_tile_card("Archive", "Play past dailies", "book", ch[3] if gl else p["accent"], "", func(): Nav.go("res://scenes/archive.tscn")))
 
 	content.add_child(_cube_card())
 	if OS.has_feature("pc"):
@@ -183,7 +185,7 @@ func _tile_card(title: String, sub: String, glyph: String, col: Color, tag: Stri
 func _cube_card() -> Control:
 	var p: Dictionary = ThemeManager.palette
 	var row := UI.hbox(38)
-	row.add_child(UI.icon_tile("cube", p["accent"]))
+	row.add_child(UI.icon_tile("cube", ThemeManager.CHAKRA[6] if ThemeManager.is_glaze() else p["accent"]))
 	var col := UI.vbox(6)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -13,6 +13,14 @@ signal theme_changed
 ## reward) + 3D board colours (tile, peer, same, sel, plate, given, player,
 ## wrong, note). `ink` is the text colour on an accent fill.
 const PALETTES := {
+	# Glaze "Cosmos" (default since 1.6.0): moonstone tiles in a night sky, gold
+	# for focus and action, chakra colours for meaning. Soft rim, deep drop edge.
+	"cosmos": {"label": "Cosmos", "style": "pop", "glaze": true, "bg": Color("160F3D"), "panel": Color("2A1E68"), "line": Color(1, 1, 1, 0.13), "text": Color("F5F1FF"), "dim": Color("C6BBF2"),
+		"accent": Color("FFC145"), "ink": Color("1A1240"), "accent2": Color("8FD0FF"), "reward": Color("FF9A4D"),
+		"action": Color("FFC145"), "action_ink": Color("1A1240"), "shadow": Color("07051A"),
+		"tile": Color("FBF9FF"), "peer": Color("E4DCFF"), "same": Color("FFE3A0"), "sel": Color("FFC145"), "plate": Color("0A0720"),
+		"given": Color("1A1240"), "player": Color("5B4FD6"), "wrong": Color("E0393E"), "note": Color("6E6496"),
+		"swatch": Color("1E1452"), "swatch_ink": Color("FFC145")},
 	"pop": {"label": "Butter", "style": "pop", "bg": Color("FFF1CC"), "panel": Color("FFFFFF"), "line": Color("111111"), "text": Color("111111"), "dim": Color("4A4636"),
 		"accent": Color("111111"), "ink": Color("C6F36B"), "accent2": Color("2B4BFF"), "reward": Color("C23A17"),
 		"action": Color("C6F36B"), "action_ink": Color("111111"), "shadow": Color("111111"),
@@ -63,7 +71,10 @@ const FONT_FILES := {
 	"mono": "res://assets/fonts/JetBrainsMono.ttf",
 }
 
-var palette: Dictionary = PALETTES["pop"]
+## The seven chakra colours, root to crown (decor, mode tiles, level pips).
+const CHAKRA := [Color("E0393E"), Color("F2853A"), Color("F7C948"), Color("3FB57A"), Color("39A8E8"), Color("6A5CF0"), Color("B26BE8")]
+
+var palette: Dictionary = PALETTES["cosmos"]
 var theme := Theme.new()
 var font_head: FontVariation
 var font_body: FontVariation
@@ -75,7 +86,7 @@ func _ready() -> void:
 	apply()
 
 func apply() -> void:
-	palette = PALETTES.get(Settings.theme_name, PALETTES["pop"])
+	palette = PALETTES.get(Settings.theme_name, PALETTES["cosmos"])
 	_apply_fonts()
 	_build_theme()
 	get_tree().root.theme = theme
@@ -91,6 +102,11 @@ func bay_color() -> Color:
 ## "Butter Pop" look: flat fills, thick ink borders and hard offset shadows.
 func is_pop() -> bool:
 	return palette.get("style", "") == "pop"
+
+## Glaze look (Cosmos): the pop layout with a soft rim instead of an ink
+## outline and a deep downward drop edge instead of a diagonal hard shadow.
+func is_glaze() -> bool:
+	return palette.get("glaze", false)
 
 ## Pop border width and shadow offset (viewport units, about 3 pt and 4 pt).
 const POP_BORDER := 8
@@ -113,6 +129,16 @@ func tint(c: Color, alpha: float) -> Color:
 	return palette["panel"].lerp(Color(c, 1.0), clampf(alpha * 3.0, 0.15, 0.9))
 
 func _pop(b: StyleBoxFlat, shadow: bool = true) -> void:
+	if is_glaze():
+		b.set_border_width_all(3)
+		b.border_color = palette["line"]
+		b.shadow_size = 0
+		b.shadow_offset = Vector2.ZERO
+		if shadow:
+			b.shadow_color = palette["shadow"]
+			b.shadow_size = 1
+			b.shadow_offset = Vector2(0, 12)
+		return
 	b.set_border_width_all(POP_BORDER)
 	b.border_color = palette["line"]
 	b.shadow_size = 0

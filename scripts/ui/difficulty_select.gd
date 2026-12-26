@@ -61,6 +61,8 @@ func _fill() -> void:
 func _level_card(d: int) -> Control:
 	var p: Dictionary = ThemeManager.palette
 	var col: Color = LEVEL_COLORS[d]
+	if ThemeManager.is_glaze():
+		col = ThemeManager.CHAKRA[[3, 4, 5, 6, 0][d]]   # heart, throat, third eye, crown, root
 	var row := UI.hbox(40)
 	# meter: four rising bars, lit up to this level
 	var meter := Control.new()
