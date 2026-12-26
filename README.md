@@ -69,6 +69,8 @@ Futuristic restyle of every screen, following the "Sudoku 3D Neon UI" design can
   `assets/fonts/SpaceGrotesk.ttf`, `Inter.ttf`, `JetBrainsMono.ttf` when present, otherwise the engine font is used.
   The three fonts are bundled (variable TTFs from Google Fonts, SIL Open Font License 1.1; licence texts in
   `assets/fonts/OFL-*.txt`, also packed into the app). Space Grotesk also draws the 3D tile digits.
+  The default Glaze "Cosmos" look (1.6.0) uses `BricolageGrotesque.ttf` for display and HUD text and
+  `Figtree.ttf` for body text and the 3D tile digits (both OFL 1.1, same licence folder).
 - `scripts/ui/ui_kit.gd`: headers, cards, chips, switches, segmented controls, stat tiles and the bottom nav dock.
   `lattice.gd` (grid background + glows), `ring.gd`, `bar.gd`, `iso_art.gd` (menu logo, splash cube) draw in code.
 - 3D board: emissive selected tile and player digits, glowing box dividers and rim, bloom when High quality is on.

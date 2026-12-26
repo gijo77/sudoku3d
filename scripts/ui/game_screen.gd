@@ -228,7 +228,7 @@ func _build_ui() -> void:
 	_notes_btn.toggle_mode = true
 	var a2: Color = p["accent2"]
 	var on_sb := ThemeManager.glass(44, 10, Color(a2, 0.85), Color(a2, 0.18))
-	on_sb.bg_color = ThemeManager.tint(a2, 0.18)
+	on_sb.bg_color = a2 if ThemeManager.is_glaze() else ThemeManager.tint(a2, 0.18)
 	_notes_btn.add_theme_stylebox_override("pressed", on_sb)
 	_notes_btn.add_theme_stylebox_override("hover_pressed", on_sb)
 	_action("Auto", "auto", _on_auto_notes, actions)
@@ -853,7 +853,8 @@ func _on_notes() -> void:
 	var box: Node = _notes_btn.get_child(0)
 	var l: Label = box.get_child(1)
 	l.text = tr("Notes").to_upper()
-	l.add_theme_color_override("font_color", ThemeManager.palette["accent2"] if notes_mode else ThemeManager.palette["text"])
+	var on_col: Color = ThemeManager.palette["ink"] if ThemeManager.is_glaze() else ThemeManager.palette["accent2"]   # Glaze: dark ink on the sky-blue fill
+	l.add_theme_color_override("font_color", on_col if notes_mode else ThemeManager.palette["text"])
 
 ## Words for the units a cell belongs to, used in hint explanations.
 func _units_phrase() -> String:

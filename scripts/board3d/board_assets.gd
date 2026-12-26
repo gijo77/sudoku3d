@@ -48,13 +48,28 @@ func _init() -> void:
 func _text_mesh(text: String, font_size: int, pixel_size: float, depth: float) -> TextMesh:
 	var t := TextMesh.new()
 	t.text = text
-	t.font = ThemeManager.font_head   # Space Grotesk digits on the tiles
+	t.font = _digit_font()   # display-font digits on the tiles
 	t.font_size = font_size
 	t.pixel_size = pixel_size
 	t.depth = depth
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return t
+
+var _dfont: Font
+
+## Glaze: Bricolage's "3" has overlapping contours that TextMesh cannot fill,
+## so the 3D digits use heavy Figtree (the UI keeps Bricolage).
+func _digit_font() -> Font:
+	if not ThemeManager.is_glaze():
+		return ThemeManager.font_head
+	if _dfont == null:
+		var v := FontVariation.new()
+		v.base_font = load(ThemeManager.GLAZE_BODY)
+		var ts := TextServerManager.get_primary_interface()
+		v.variation_opentype = {ts.name_to_tag("wght"): 800}
+		_dfont = v
+	return _dfont
 
 func _mat(color: Color, roughness: float, emission: float = 0.0, metallic: float = 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

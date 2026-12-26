@@ -70,6 +70,9 @@ const FONT_FILES := {
 	"body": "res://assets/fonts/Inter.ttf",
 	"mono": "res://assets/fonts/JetBrainsMono.ttf",
 }
+## Glaze look: Bricolage Grotesque for display, digits and HUD; Figtree for text.
+const GLAZE_HEAD := "res://assets/fonts/BricolageGrotesque.ttf"
+const GLAZE_BODY := "res://assets/fonts/Figtree.ttf"
 
 ## The seven chakra colours, root to crown (decor, mode tiles, level pips).
 const CHAKRA := [Color("E0393E"), Color("F2853A"), Color("F7C948"), Color("3FB57A"), Color("39A8E8"), Color("6A5CF0"), Color("B26BE8")]
@@ -160,6 +163,22 @@ func _load_fonts() -> void:
 func _apply_fonts() -> void:
 	var ts := TextServerManager.get_primary_interface()
 	var pop := is_pop()
+	var glaze := is_glaze() and ResourceLoader.exists(GLAZE_HEAD) and ResourceLoader.exists(GLAZE_BODY)
+	var head_path: String = GLAZE_HEAD if glaze else FONT_FILES["head"]
+	var body_path: String = GLAZE_BODY if glaze else FONT_FILES["body"]
+	if ResourceLoader.exists(head_path):
+		font_head.base_font = load(head_path)
+	if ResourceLoader.exists(body_path):
+		font_body.base_font = load(body_path)
+		font_body.variation_opentype = {ts.name_to_tag("wght"): 480 if glaze else 400}
+	if glaze:
+		font_head.variation_opentype = {ts.name_to_tag("wght"): 760, ts.name_to_tag("opsz"): 48}
+		font_head.spacing_glyph = 0
+		font_mono.base_font = load(GLAZE_HEAD)
+		font_mono.variation_opentype = {ts.name_to_tag("wght"): 700, ts.name_to_tag("opsz"): 14}
+		font_mono.spacing_glyph = 2
+		return
+	font_head.spacing_glyph = 0
 	if ResourceLoader.exists(FONT_FILES["head"]):
 		font_head.variation_opentype = {ts.name_to_tag("wght"): 720 if pop else 650}
 	var mono_path: String = FONT_FILES["head"] if pop else FONT_FILES["mono"]
