@@ -47,6 +47,17 @@ Play needs at least 5 achievements before the Play Games project can be publishe
 | Best time · Expert | Time (milliseconds) | Smaller is better | `BEST_TIME[3]` |
 | Total XP | Numeric | Larger is better | `TOTAL_XP` |
 
+**Added in 1.6.0 (create these, then paste each id into `scripts/game/play_games_ids.gd`):**
+
+| Name | Score format | Ordering | Goes into |
+|---|---|---|---|
+| Best time · Extreme | Time (milliseconds) | Smaller is better | `BEST_TIME[4]` |
+| Daily puzzles solved | Numeric | Larger is better | `DAILY_SOLVED` |
+| Weekly challenges solved | Numeric | Larger is better | `WEEKLY_SOLVED` |
+
+`TOTAL_XP` is still empty too: create "Total XP" as a **leaderboard** (not an achievement) to fill it.
+Empty ids are skipped, so the game works before they exist.
+
 Icons are optional; Play uses a default icon.
 
 ## 4. Data safety (Play Console › App content › Data safety)

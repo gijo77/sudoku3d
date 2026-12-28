@@ -18,6 +18,8 @@ var _bg := -1
 var _value := -1
 var _kind := -1
 var _notes := -1
+var _glowing := 0   # glow() calls in flight; apply() leaves the tile colour alone meanwhile
+var _rest_mat: Material
 ## Digits in the puzzle (9, or 6 for the 6 x 6 board) and the pencil-note layout.
 var ndig := 9
 var note_scale := 1.0
@@ -46,7 +48,8 @@ func setup(cell: int, assets, pos: Vector3) -> void:
 func apply(bg: int, value: int, kind: int, notes: int) -> void:
 	if bg != _bg:
 		_bg = bg
-		_box.material_override = _assets.tile_mats[bg]
+		if _glowing == 0:
+			_box.material_override = _assets.tile_mats[bg]
 		_lift = 0.05 if bg == Assets.Bg.SELECTED else 0.0
 		_box.position.y = _lift
 		decor.position.y = _lift
@@ -62,7 +65,8 @@ func apply(bg: int, value: int, kind: int, notes: int) -> void:
 	# Selected tile: dark ink digit; a wrong digit turns the whole tile rose.
 	var sel := bg == Assets.Bg.SELECTED
 	var bm = _assets.sel_wrong_mat if sel and value != 0 and kind == Assets.Kind.WRONG else _assets.tile_mats[bg]
-	if _box.material_override != bm:
+	_rest_mat = bm
+	if _glowing == 0 and _box.material_override != bm:
 		_box.material_override = bm
 	if value != 0:
 		var tm = _assets.sel_text_mat if sel else _assets.text_mats[kind]
@@ -108,6 +112,22 @@ func shake() -> void:
 	_tween_x = create_tween()
 	for s in [0.14, -0.12, 0.08, -0.05, 0.0]:
 		_tween_x.tween_property(self, "position:x", _base.x + s, 0.05)
+
+## Tile lights up in `mat` after `delay` seconds for `hold` seconds, then
+## returns to its normal colour (completion glints, the chakra win wave).
+func glow(mat: Material, delay: float, hold: float) -> void:
+	_glowing += 1
+	if _rest_mat == null:
+		_rest_mat = _box.material_override
+	var t := create_tween()
+	if delay > 0.0:
+		t.tween_interval(delay)
+	t.tween_callback(func() -> void: _box.material_override = mat)
+	t.tween_interval(hold)
+	t.tween_callback(func() -> void:
+		_glowing -= 1
+		if _glowing == 0:
+			_box.material_override = _rest_mat)
 
 ## Tile rises and settles after `delay` seconds (used for completion waves).
 func wave(delay: float) -> void:

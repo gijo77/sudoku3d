@@ -66,9 +66,9 @@ const PALETTES := {
 ## Optional bundled fonts (SIL OFL). When a file is missing the engine font is
 ## used, embolded / spaced to approximate the design.
 const FONT_FILES := {
-	"head": "res://assets/fonts/SpaceGrotesk.ttf",
-	"body": "res://assets/fonts/Inter.ttf",
-	"mono": "res://assets/fonts/JetBrainsMono.ttf",
+	"head": "res://assets/fonts/BricolageGrotesque.ttf",
+	"body": "res://assets/fonts/Figtree.ttf",
+	"mono": "res://assets/fonts/BricolageGrotesque.ttf",
 }
 ## Glaze look: Bricolage Grotesque for display, digits and HUD; Figtree for text.
 const GLAZE_HEAD := "res://assets/fonts/BricolageGrotesque.ttf"
@@ -159,7 +159,7 @@ func _load_fonts() -> void:
 	font_body = _variant("body", 400, 0.0, 0)
 	font_mono = _variant("mono", 600, 0.35, 2)
 
-## Pop uses Space Grotesk bold for display and HUD labels; Neon uses JetBrains Mono for HUD.
+## Every look uses the two Glaze fonts (1.6.0); only weights and spacing differ.
 func _apply_fonts() -> void:
 	var ts := TextServerManager.get_primary_interface()
 	var pop := is_pop()

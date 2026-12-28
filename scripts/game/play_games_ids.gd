@@ -14,8 +14,15 @@ const ACHIEVEMENTS := {
 	"expert": ["CgkI5se81I0GEAIQEg", "CgkI5se81I0GEAIQFw", "CgkI5se81I0GEAIQCw"],
 }
 
-## Best time per classic difficulty (0 = Easy .. 3 = Expert), submitted in milliseconds.
-const BEST_TIME := ["CgkI5se81I0GEAIQAw", "CgkI5se81I0GEAIQBQ", "CgkI5se81I0GEAIQBA", "CgkI5se81I0GEAIQAg"]
+## Best time per classic difficulty (0 = Easy .. 4 = Extreme), submitted in milliseconds.
+const BEST_TIME := ["CgkI5se81I0GEAIQAw", "CgkI5se81I0GEAIQBQ", "CgkI5se81I0GEAIQBA", "CgkI5se81I0GEAIQAg",
+	""]   # Extreme: paste the new leaderboard id here
+
+## Daily puzzles solved, all time (higher is better). 1.6.0, not created yet.
+const DAILY_SOLVED := ""
+
+## Weekly challenges solved, all time (higher is better). 1.6.0, not created yet.
+const WEEKLY_SOLVED := ""
 
 ## Total XP (higher is better).
 const TOTAL_XP := ""   # no Total XP leaderboard yet (…QAQ is an achievement, not a leaderboard)

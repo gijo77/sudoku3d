@@ -103,6 +103,7 @@ func pick(camera: Camera3D, screen_pos: Vector2) -> int:
 func play_result(result: int, idx: int) -> void:
 	if result == Model.Result.PLACED_OK:
 		tiles[idx].pop()
+		_ripple(_cell_pos(idx), ThemeManager.action_color(), 1.0, 0.45)
 	elif result == Model.Result.PLACED_WRONG:
 		tiles[idx].pop()
 		tiles[idx].shake()
@@ -110,19 +111,81 @@ func play_result(result: int, idx: int) -> void:
 ## Wave across `cells` (a completed row / column / box), rippling out from `origin`.
 func play_wave(cells: Array, origin: int) -> void:
 	var o := _cell_pos(origin)
+	var glint := _glow_mat(ThemeManager.action_color().lerp(Color.WHITE, 0.35))
 	for c in cells:
-		tiles[c].wave(o.distance_to(_cell_pos(c)) * 0.07)
+		var delay := o.distance_to(_cell_pos(c)) * 0.07
+		tiles[c].wave(delay)
+		tiles[c].glow(glint, delay, 0.22)
 
+## Solved: the tiles rise in a wave from the centre, each ring lit in the next
+## chakra colour (root to crown), rings of light spread out and confetti falls.
 func play_win() -> void:
+	var mats: Array = []
+	for c in ThemeManager.CHAKRA:
+		mats.append(_glow_mat(c))
+	var centre := Vector3.ZERO
 	for i in tiles.size():
-		tiles[i].wave(_cell_pos(i).length() * 0.07)
+		centre += _cell_pos(i)
+	centre /= maxf(1.0, tiles.size())
+	var far := 0.001
+	for i in tiles.size():
+		far = maxf(far, _cell_pos(i).distance_to(centre))
+	for i in tiles.size():
+		var dist := _cell_pos(i).distance_to(centre)
+		var delay := dist * 0.07
+		tiles[i].wave(delay)
+		tiles[i].glow(mats[mini(int(dist / far * 7.0), 6)], delay, 0.55)   # red centre .. violet corners
+	for k in 3:
+		_ripple(centre, ThemeManager.CHAKRA[[2, 4, 6][k]], 6.0, 1.4, k * 0.35)
 	confetti.restart()
 	confetti.emitting = true
+
+var _glow_cache := {}
+
+## Bright, slightly glowing tile colour for glints and the win wave.
+func _glow_mat(c: Color) -> StandardMaterial3D:
+	var key := c.to_html()
+	if not _glow_cache.has(key):
+		var m := StandardMaterial3D.new()
+		m.albedo_color = c
+		m.roughness = 0.35
+		m.emission_enabled = true
+		m.emission = c
+		m.emission_energy_multiplier = 0.35
+		_glow_cache[key] = m
+	return _glow_cache[key]
+
+## A thin ring of light that spreads from `pos` and fades (placing a digit, solving).
+func _ripple(pos: Vector3, col: Color, grow: float, time: float, delay: float = 0.0) -> void:
+	var ring := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.46
+	tm.outer_radius = 0.52
+	tm.rings = 32
+	tm.ring_segments = 6
+	ring.mesh = tm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(col, 0.0)
+	ring.material_override = m
+	ring.position = pos + Vector3(0, Layout.TOP_Y + 0.04, 0)
+	ring.scale = Vector3(0.9, 0.3, 0.9)
+	add_child(ring)
+	var t := create_tween().set_parallel(true)
+	if delay > 0.0:
+		t.tween_interval(delay)
+		t.chain()
+	t.tween_property(m, "albedo_color:a", 0.9, 0.06)
+	t.chain().set_parallel(true)
+	t.tween_property(ring, "scale", Vector3(0.9 + grow, 0.3, 0.9 + grow), time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	t.tween_property(m, "albedo_color:a", 0.0, time).set_ease(Tween.EASE_IN)
+	t.chain().tween_callback(ring.queue_free)
 
 func _build_confetti() -> void:
 	confetti = GPUParticles3D.new()
 	confetti.position = Vector3(0, 2.0, 0)
-	confetti.amount = 140
+	confetti.amount = 180
 	confetti.lifetime = 2.6
 	confetti.one_shot = true
 	confetti.explosiveness = 0.9
@@ -136,8 +199,8 @@ func _build_confetti() -> void:
 	pm.scale_min = 0.6
 	pm.scale_max = 1.3
 	var g := Gradient.new()
-	g.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
-	g.colors = PackedColorArray([Color(1, 0.3, 0.3), Color(1, 0.85, 0.2), Color(0.3, 0.9, 0.4), Color(0.3, 0.6, 1), Color(0.8, 0.4, 1)])
+	g.offsets = PackedFloat32Array([0.0, 0.17, 0.33, 0.5, 0.67, 0.83, 1.0])
+	g.colors = PackedColorArray(ThemeManager.CHAKRA)   # the seven chakra colours
 	var gt := GradientTexture1D.new()
 	gt.gradient = g
 	pm.color_initial_ramp = gt

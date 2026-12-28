@@ -59,10 +59,8 @@ func _text_mesh(text: String, font_size: int, pixel_size: float, depth: float) -
 var _dfont: Font
 
 ## Glaze: Bricolage's "3" has overlapping contours that TextMesh cannot fill,
-## so the 3D digits use heavy Figtree (the UI keeps Bricolage).
+## so the 3D digits use heavy Figtree in every look (the UI keeps Bricolage).
 func _digit_font() -> Font:
-	if not ThemeManager.is_glaze():
-		return ThemeManager.font_head
 	if _dfont == null:
 		var v := FontVariation.new()
 		v.base_font = load(ThemeManager.GLAZE_BODY)

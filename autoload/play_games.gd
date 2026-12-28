@@ -104,6 +104,10 @@ func _push_scores() -> void:
 			_leaderboards.submit_score(Ids.BEST_TIME[d], int(round(best * 1000.0)))
 	if Ids.TOTAL_XP != "" and Rewards.data.xp > 0:
 		_leaderboards.submit_score(Ids.TOTAL_XP, Rewards.data.xp)
+	if Ids.DAILY_SOLVED != "" and Stats.data.daily.size() > 0:
+		_leaderboards.submit_score(Ids.DAILY_SOLVED, Stats.data.daily.size())
+	if Ids.WEEKLY_SOLVED != "" and Stats.data.weekly.size() > 0:
+		_leaderboards.submit_score(Ids.WEEKLY_SOLVED, Stats.data.weekly.size())
 
 func _save_cloud() -> void:
 	if not _loaded_cloud:

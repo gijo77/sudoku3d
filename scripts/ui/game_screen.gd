@@ -491,6 +491,11 @@ func _refresh() -> void:
 		elif d == sel_digit and left > 0:
 			var hot := ThemeManager.glass(44, 10, Color(p["accent"], 0.75))
 			hot.bg_color = ThemeManager.tint(p["accent"], 0.14)
+			if ThemeManager.is_glaze():
+				# a lifted violet key with a gold rim (gold blended into violet turns brown)
+				hot.bg_color = Color(p["panel"]).lightened(0.18)
+				hot.set_border_width_all(5)
+				hot.border_color = p["accent"]
 			b.add_theme_stylebox_override("normal", hot)
 		else:
 			b.remove_theme_stylebox_override("normal")
