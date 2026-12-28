@@ -103,6 +103,17 @@ Optional online layer; the game stays fully playable offline and on desktop ever
   leaderboard lists: `store/PLAY_GAMES_SETUP.md`. The Rewards screen shows a Play Games card on Android.
 - Adds the INTERNET permission (used only by Play Games); the privacy policy covers it.
 
+## Trimmed Android engine (v1.6.1)
+The release presets link a smaller Godot 4.7.2 engine built from source without the parts the game
+never uses (XR, navigation, physics, CSG/GridMap, networking, video and most image/audio codecs, the
+advanced text server and its ICU data; see `scripts_tools/engine/custom.py`). The Android engine library
+drops from about 71 MB to 43 MB (arm64), and the AAB from 53.9 MB to 32.9 MB.
+- One-time setup and the build itself: `scripts_tools/build_engine.sh` (header lists the commands). It
+  compiles arm64 and armv7 and swaps the engine inside `android/build/libs/release/godot-lib.template_release.aar`.
+- The official engine is kept next to it as `godot-lib.template_release.aar.stock`; copy it back to undo.
+- Re-run the script after reinstalling the Android build template (that restores the stock engine), and
+  re-check `custom.py` if the game starts using a removed feature (for example physics bodies or JPG images).
+
 ## Android build and release (M6)
 Package `com.aitechplay.sudoku3d`, min SDK 24, target SDK 36, portrait, INTERNET (Play Games only) + VIBRATE, arm64 + armv7 (debug also x86_64).
 Presets are in `export_presets.cfg`: **Android Debug APK** and **Android Release AAB** (Gradle build).
